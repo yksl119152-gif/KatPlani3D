@@ -25,7 +25,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Sayfayi kopyala
-        run: cp web/index.html android/app/src/main/assets/index.html
+        run: mkdir -p android/app/src/main/assets && cp web/index.html android/app/src/main/assets/index.html
 
       - name: APK derle
         working-directory: android
