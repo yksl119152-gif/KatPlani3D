@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dikiş Okulu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, sabırlı bir terzi ustası; kısa cümleler, net ölçüler
+   IDEA: kot kumaştan dikiş defteri — kenarları teyelli, etiketleri mezura sarısı
+   PICTURE: her adımda kumaş, iğne ve kırmızı iplikle çizilmiş teknik; iplik kendini diker
+   COLOUR and TYPE: kot mavisi zemin, iplik kırmızısı vurgu, mezura sarısı destek; Outfit + Nunito
+   LAYOUT: uygulama gibi — üstte bant, ortada içerik, altta sekme çubuğu; telefonda tek sütun */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0f1722);--card:light-dark(#ffffff,#172233);--ink:light-dark(#18202b,#eef2f7);--mute:light-dark(#5b6675,#9fb0c4);
+--den:light-dark(#24456e,#1b3352);--den2:light-dark(#2f5a8e,#284a74);--th:light-dark(#d23f35,#ff6b5e);--tape:#f2c230;--ok:light-dark(#2f7d4f,#5cc58a);
+--fab:light-dark(#ece3d3,#2b3546);--fab2:light-dark(#d9cdb7,#3b475b);--fabE:light-dark(#c3b393,#4f5d74);--metal:light-dark(#8b96a6,#b8c3d2);--bob:light-dark(#2f6fb5,#6fb1ff);--line:light-dark(#e3ddd2,#26344a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,48px);font-weight:800}h2{font-size:24px;font-weight:700}h3{font-size:18px;font-weight:700}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:10px 18px;font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{background:var(--den);color:#fff;padding:24px 0 20px;position:relative}
+.band::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;border-bottom:2px dashed rgba(255,255,255,.35)}
+.band p{color:#d7e3f2;margin:6px 0 0}
+.back{background:rgba(255,255,255,.12);color:#fff;padding:8px 14px;margin-bottom:12px}
+.hero{width:100%;height:120px;display:block;margin:14px 0 6px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px;color:#d7e3f2;font-size:15px}
+.stats b{color:#fff;font-family:Outfit,system-ui,sans-serif;font-size:22px;display:block}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--tape);border-radius:9px;transition:width .4s}
+.band .bar{background:rgba(255,255,255,.18)}
+.btn{background:var(--th);color:#fff}.btn2{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.band .btn2{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+main{padding:20px 0 30px}
+.sec{margin:26px 0 10px;font-size:15px;color:var(--mute);font-weight:700}
+.ch{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px;margin:10px 0;outline:2px dashed var(--line);outline-offset:-7px;width:100%;text-align:left;color:var(--ink);font-weight:400}
+.ch .ic{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;background:var(--fab)}
+.ic text{display:none}.ch small{color:var(--mute);display:block;margin:2px 0 8px}
+.ls{display:flex;gap:12px;align-items:center;width:100%;background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0;text-align:left;font-weight:600;border:1px solid var(--line)}
+.ls .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--fab);font-family:Outfit,system-ui,sans-serif;font-weight:800}
+.ls.dn .n{background:var(--ok);color:#fff}.ls span.m{margin-left:auto;color:var(--mute);font-weight:400;font-size:14px;white-space:nowrap}
+.card{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.ill{background:var(--fab);border-radius:14px;margin:12px 0;padding:6px}
+.ill svg{width:100%;height:auto;display:block;max-height:300px}
+.ill text{font:600 11px Nunito,sans-serif;fill:var(--ink)}
+.dots{display:flex;gap:6px;margin:8px 0}.dots i{flex:1;height:6px;border-radius:5px;background:var(--line)}.dots i.on{background:var(--th)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chips span{background:var(--fab);border-radius:20px;padding:4px 12px;font-size:14px}
+.tip{background:light-dark(#fff6d6,#2e2a17);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:15px}
+.tip b{color:light-dark(#8a6400,#f2c230)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);margin:8px 0;font-weight:600}
+.opt.r{border-color:var(--ok);background:light-dark(#e7f6ec,#163626)}.opt.w{border-color:var(--th);background:light-dark(#fdeceb,#3a1d1c)}
+.exp{font-size:15px;color:var(--mute);margin:6px 0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{background:none;color:var(--mute);border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;padding:8px 0;min-height:60px}
+nav.tabs button.on{color:var(--th)}nav.tabs svg{width:24px;height:24px}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.seg button{flex:none;background:var(--card);color:var(--ink);border:2px solid var(--line)}.seg button.on{background:var(--den);color:#fff;border-color:var(--den)}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+select,input{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.res{margin-top:14px;display:grid;gap:8px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;background:var(--fab);border-radius:10px}.kv b{text-align:right;white-space:nowrap}
+.big{font-family:Outfit,system-ui,sans-serif;font-size:clamp(28px,6vw,40px);font-weight:800;color:var(--th)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:0 14px}
+summary{padding:14px 0;font-weight:700;cursor:pointer;min-height:44px}
+details ul{margin:0 0 14px;padding-left:20px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.bd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;font-size:14px}
+.bd svg{width:56px;height:56px}.bd.off{opacity:.45;filter:grayscale(1)}
+.note{font-size:13px;color:var(--mute)}
+.sg{animation:pop .3s both}.th-an{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s ease forwards}
+@keyframes pop{from{opacity:0}to{opacity:1}}@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.sg,.th-an{animation:none;stroke-dashoffset:0}.bar i{transition:none}}
+@media(min-width:700px){.lesson{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}.lesson .ill{margin:0}}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:9;padding:20px}
+.dlg .card{max-width:380px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs" id="tabs"></nav>
+<script>
+{
+/* ---------- çizim yardımcıları ---------- */
+const V='0 0 320 190';
+const svg=(b,vb=V)=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img">${b}</svg>`;
+const fab=(x,y,w,h,f='var(--card)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" stroke="var(--fabE)" stroke-width="1.5"/>`;
+const T=(x,y,s,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const th=(d,w=2.6,c='var(--th)')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="th-an"/>`;
+const thS=(d,w=2.6,c='var(--th)')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const back=d=>`<path d="${d}" fill="none" stroke="var(--th)" stroke-width="2" stroke-dasharray="4 4" opacity=".45"/>`;
+const needle=(x,y,a,l=90)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 -3.2 L${l} 0 L0 3.2 Q-5 0 0 -3.2Z" fill="var(--metal)"/><ellipse cx="5" cy="0" rx="4" ry="1.1" fill="var(--fab)"/></g>`;
+const segs=(x0,y,len,gap,n,dl=.12)=>{let s='';for(let i=0;i<n;i++){const x=x0+i*(len+gap);s+=`<line class="sg" style="animation-delay:${(i*dl).toFixed(2)}s" x1="${x}" y1="${y}" x2="${x+len}" y2="${y}" stroke="var(--th)" stroke-width="3" stroke-linecap="round"/>`}return s};
+const arrow=(x1,y1,x2,y2,c='var(--ink)')=>{const a=Math.atan2(y2-y1,x2-x1),h=7;return `<path d="M${x1} ${y1}L${x2} ${y2}M${x2} ${y2}L${(x2-h*Math.cos(a-.5)).toFixed(1)} ${(y2-h*Math.sin(a-.5)).toFixed(1)}M${x2} ${y2}L${(x2-h*Math.cos(a+.5)).toFixed(1)} ${(y2-h*Math.sin(a+.5)).toFixed(1)}" stroke="${c}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`};
+const num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="10" fill="var(--tape)"/><text x="${x}" y="${y+4}" text-anchor="middle" style="font-weight:800;fill:#1b1b1b">${n}</text>`;
+const machine=()=>`<rect x="40" y="150" width="240" height="20" rx="6" fill="var(--den2)"/><path d="M230 150 V70 Q230 52 212 52 H78 Q62 52 62 68 V96 H92 V78 H210 V150Z" fill="var(--card)" stroke="var(--fabE)" stroke-width="2"/><rect x="62" y="96" width="30" height="22" fill="var(--card)" stroke="var(--fabE)" stroke-width="2"/><line x1="77" y1="118" x2="77" y2="140" stroke="var(--metal)" stroke-width="3"/><rect x="68" y="140" width="22" height="6" rx="2" fill="var(--metal)"/><circle cx="252" cy="96" r="20" fill="none" stroke="var(--metal)" stroke-width="5"/><rect x="190" y="36" width="10" height="16" fill="var(--metal)"/><rect x="183" y="24" width="24" height="14" rx="3" fill="var(--th)"/>`;
+const IL={
+kit:()=>svg(`<rect x="22" y="40" width="44" height="70" rx="6" fill="var(--th)"/><rect x="16" y="34" width="56" height="10" rx="3" fill="var(--fab2)"/><rect x="16" y="106" width="56" height="10" rx="3" fill="var(--fab2)"/>
+<g stroke="var(--metal)" stroke-width="6" fill="none" stroke-linecap="round"><circle cx="112" cy="104" r="11"/><circle cx="140" cy="104" r="11"/><path d="M118 94 L156 38 M134 94 L104 38"/></g>
+${[0,1,2,3].map(i=>`<line x1="${186+i*12}" y1="46" x2="${186+i*12}" y2="104" stroke="var(--metal)" stroke-width="2"/><circle cx="${186+i*12}" cy="44" r="5" fill="${['var(--th)','var(--tape)','var(--bob)','var(--ok)'][i]}"/>`).join('')}
+<rect x="246" y="44" width="56" height="62" rx="8" fill="var(--tape)"/>${[0,1,2,3,4,5,6].map(i=>`<line x1="${250+i*8}" y1="44" x2="${250+i*8}" y2="${i%2?52:58}" stroke="#1b1b1b" stroke-width="1.4"/>`).join('')}
+${needle(30,150,0,110)}${th('M30 150 C10 150 10 172 40 172 S120 176 160 166')}
+${T(44,132,'iplik','middle')}${T(130,132,'makas','middle')}${T(204,132,'toplu iğne','middle')}${T(274,132,'mezura','middle')}${T(200,170,'el dikiş iğnesi')}`),
+needle:()=>svg(`${needle(40,95,0,230)}<circle cx="52" cy="95" r="34" fill="none" stroke="var(--tape)" stroke-width="2.5" stroke-dasharray="5 4"/>
+${th('M300 40 C200 40 120 60 70 85 Q46 95 30 110 L10 125')}${T(90,150,'iğne deliği: ipliği buradan geçir')}${T(170,32,'ucu eğik kesilmiş iplik')}`),
+knot:()=>svg(`<circle cx="80" cy="95" r="34" fill="var(--fab2)"/>${T(80,150,'işaret parmağı','middle')}
+${[0,1,2].map(i=>`<ellipse cx="${70+i*10}" cy="95" rx="8" ry="36" fill="none" stroke="var(--th)" stroke-width="3" class="sg" style="animation-delay:${i*.3}s"/>`).join('')}
+${arrow(132,95,182,95)}${th('M200 95 H270')}<circle cx="276" cy="95" r="7" fill="var(--th)"/><circle cx="282" cy="91" r="4" fill="var(--th)"/>${T(240,130,'düğüm hazır','middle')}${T(157,80,'yuvarla, çek','middle')}`),
+endknot:()=>svg(`${fab(20,50,280,90)}${segs(40,95,18,12,5)}${th('M198 95 C218 70 238 70 240 92 C242 114 214 114 206 100')}${needle(214,98,-35,80)}
+${T(160,165,'son dikişin altında küçük ilmek → iğneyi 2 kez geçir','middle')}`),
+baste:()=>svg(`${fab(20,40,280,110,'var(--fab2)')}${fab(30,30,270,100)}${segs(44,80,30,16,5,.15)}${arrow(44,108,74,108)}${arrow(74,108,44,108)}${T(59,124,'1–1,5 cm','middle')}${T(170,170,'geçici, kontrast renkli iplik','middle')}`),
+running:()=>svg(`${fab(20,45,280,100)}${segs(40,95,12,10,9,.1)}${needle(236,94,0,70)}${back('M52 95 H62 M74 95 H84 M96 95 H106')}
+${arrow(40,118,52,118)}${arrow(52,118,40,118)}${T(46,134,'3–4 mm','middle')}${T(160,30,'iğneyi kumaşta in-çık yaptır, 3-4 batışı birden topla','middle')}`),
+back:()=>svg(`${fab(20,24,280,70)}${T(30,40,'ön yüz')}${segs(40,62,26,0,6,.2)}${num(196,62,1)}${num(222,40,2)}${num(270,62,3)}${th('M196 62 Q210 36 222 50')}${th('M222 50 Q248 82 270 62')}
+${fab(20,110,280,62,'var(--fab2)')}${T(30,126,'arka yüz')}${back('M40 150 H92 M66 146 H118 M92 150 H144 M118 146 H170')}${T(205,150,'üst üste biner')}`),
+slip:()=>svg(`${fab(20,40,140,110)}${fab(160,40,140,110,'var(--fab2)')}<line x1="160" y1="40" x2="160" y2="150" stroke="var(--fabE)" stroke-width="5"/>
+${back('M60 95 Q90 88 110 95 M130 95 Q150 100 156 95 M168 95 Q190 88 210 95 M230 95 Q250 100 260 95')}
+${[0,1,2,3].map(i=>`<circle class="sg" style="animation-delay:${i*.25}s" cx="${110+i*50}" cy="95" r="2.6" fill="var(--th)"/>`).join('')}
+${T(90,172,'kıvrımın içinde 5 mm ilerle','middle')}${T(230,172,'karşıdan 1-2 lif al','middle')}`),
+blanket:()=>svg(`${fab(20,30,280,110)}<line x1="20" y1="140" x2="300" y2="140" stroke="var(--fabE)" stroke-width="3"/>
+${(()=>{let d='M40 140';for(let i=0;i<9;i++){const x=40+i*28;d+=` L${x} 120 M${x} 140 L${x+28} 140`}return th(d,2.8)})()}${T(160,170,'kenardan 5 mm içeri bat, iğneyi ilmeğin içinden çıkar','middle')}`),
+button:()=>svg(`${fab(30,20,260,150)}<circle cx="160" cy="95" r="44" fill="var(--bob)"/><circle cx="160" cy="95" r="36" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+${[[145,80],[175,80],[145,110],[175,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--card)"/>`).join('')}
+${th('M145 80 L175 110 M175 80 L145 110',3.2)}<rect x="96" y="91" width="128" height="8" rx="3" fill="var(--tape)"/><circle cx="224" cy="95" r="6" fill="var(--th)"/>${T(160,40,'sarı çubuk: kibrit = ayak payı','middle')}`),
+shank:()=>svg(`<rect x="20" y="130" width="280" height="22" rx="4" fill="var(--fab2)"/><rect x="110" y="70" width="100" height="16" rx="8" fill="var(--bob)"/>
+<line x1="145" y1="86" x2="145" y2="130" stroke="var(--th)" stroke-width="3"/><line x1="175" y1="86" x2="175" y2="130" stroke="var(--th)" stroke-width="3"/>
+${[0,1,2,3].map(i=>`<ellipse class="sg" style="animation-delay:${i*.3}s" cx="160" cy="${96+i*9}" rx="20" ry="3.5" fill="none" stroke="var(--th)" stroke-width="2.6"/>`).join('')}${T(230,110,'3-4 tur sar')}${T(30,174,'kumaş')}${T(220,62,'düğme')}`),
+machine:()=>svg(`${machine()}${num(195,16,1)}${num(110,70,2)}${num(150,70,3)}${num(48,128,4)}${num(98,144,5)}${num(284,68,6)}${num(214,110,7)}${num(214,138,8)}`),
+threadpath:()=>svg(`${machine()}${th('M195 30 H120 Q112 30 112 40 V60 Q112 66 104 66 H90 V88 Q90 92 86 92 Q82 92 82 86 V66 Q82 60 78 60 Q74 60 74 66 V122 L77 132',2.4)}
+${num(206,16,1)}${num(122,18,2)}${num(124,66,3)}${num(98,104,4)}${num(56,90,5)}${num(54,132,6)}`),
+bobbinwind:()=>svg(`<rect x="30" y="40" width="40" height="70" rx="6" fill="var(--th)"/><rect x="24" y="34" width="52" height="10" rx="3" fill="var(--fab2)"/><rect x="24" y="106" width="52" height="10" rx="3" fill="var(--fab2)"/>
+<circle cx="160" cy="50" r="12" fill="var(--metal)"/><circle cx="160" cy="50" r="5" fill="var(--fab)"/>${th('M70 70 Q120 40 148 50 Q172 58 200 104 L236 116')}
+<rect x="232" y="94" width="40" height="44" rx="6" fill="none" stroke="var(--metal)" stroke-width="4"/><rect x="238" y="104" width="28" height="24" fill="var(--th)" opacity=".85"/>${arrow(282,96,296,96)}
+${T(50,140,'makara','middle')}${T(160,28,'sarma gerginliği','middle')}${T(252,160,'masura → sağa it','middle')}`),
+bobbin:()=>svg(`<circle cx="130" cy="95" r="62" fill="var(--card)" stroke="var(--fabE)" stroke-width="2"/><circle cx="130" cy="95" r="42" fill="var(--bob)" opacity=".85"/><circle cx="130" cy="95" r="10" fill="var(--card)"/>
+<path d="M86 60 A55 55 0 0 0 86 130" fill="none" stroke="var(--tape)" stroke-width="4"/>${arrow(90,126,86,131,'var(--tape)')}
+${th('M150 58 Q190 60 200 80 L236 92 L270 70',2.4,'var(--bob)')}${T(240,120,'yarıktan geçir,')}${T(240,134,'uzun bırak')}${T(130,175,'üstten yüklemede: saat yönünün tersine','middle')}`),
+seam:()=>svg(`${fab(20,30,280,140,'var(--fab2)')}${fab(20,40,280,130)}<rect x="130" y="60" width="60" height="70" rx="10" fill="var(--metal)" opacity=".6"/>
+<line x1="20" y1="148" x2="300" y2="148" stroke="var(--ink)" stroke-width="1" opacity=".3"/>${th('M30 132 H290',3)}${arrow(30,155,30,170)}${T(40,166,'kumaş kenarı plakadaki 1 cm çizgisinde')}${T(210,90,'baskı ayağı')}${T(40,120,'3-4 dikiş geri')}`),
+corner:()=>svg(`${fab(40,14,240,140)}${th('M60 134 H250 V30',3)}<circle cx="250" cy="134" r="7" fill="var(--tape)"/>${T(150,124,'iğne batık')}${T(160,180,'ayağı kaldır, kumaşı döndür, indir','middle')}
+<path d="M266 144 A20 20 0 0 0 266 112" fill="none" stroke="var(--ink)" stroke-width="1.8"/>${arrow(268,115,266,110)}`),
+zigzag:()=>svg(`${fab(20,30,250,130)}<line x1="270" y1="30" x2="270" y2="160" stroke="var(--fabE)" stroke-width="3"/>${th('M262 40 L276 50 L262 60 L276 70 L262 80 L276 90 L262 100 L276 110 L262 120 L276 130 L262 140 L276 150',2.6)}
+${T(150,100,'sağ batış kumaşın hemen dışına düşsün','middle')}${T(150,120,'genişlik 3-5 · uzunluk 1,5-2','middle')}`),
+tension:()=>svg(`${[0,1,2].map(k=>{const x=10+k*104;const top=k===2?'var(--th)':'var(--th)';const yT=k===1?62:70,yB=k===2?120:112;let lp='';for(let i=0;i<4;i++){const a=x+12+i*20;lp+=k===0?`M${a} 84 Q${a+10} 70 ${a+20} 84`:''}
+return `${fab(x,70,96,34)}${thS(k===2?`M${x+6} 70 H${x+90} M${x+16} 104 q6 18 12 0 M${x+40} 104 q6 18 12 0 M${x+64} 104 q6 18 12 0`:`M${x+6} ${k===1?70:76} H${x+90}`,2.6,'var(--th)')}
+${thS(k===1?`M${x+6} 98 H${x+90} M${x+16} 70 q6 -16 12 0 M${x+40} 70 q6 -16 12 0 M${x+64} 70 q6 -16 12 0`:`M${x+6} ${k===2?104:98} H${x+90}`,2.6,'var(--bob)')}
+${k===0?[0,1,2,3].map(i=>`<circle cx="${x+20+i*20}" cy="87" r="3" fill="var(--ink)" opacity=".5"/>`).join(''):''}${T(x+48,140,['Dengeli','Üst iplik sıkı','Üst iplik gevşek'][k],'middle')}${T(x+48,156,['düğüm ortada','alt iplik üstte','üst ilmek altta'][k],'middle')}`}).join('')}
+${T(20,40,'kırmızı: üst iplik · mavi: alt iplik')}`),
+ripper:()=>svg(`${fab(20,40,280,110)}${segs(40,110,14,6,13,.05)}<g transform="translate(150 62) rotate(28)"><rect x="-70" y="-8" width="80" height="16" rx="8" fill="var(--th)"/><path d="M10 -2 H40 L52 -10 M40 2 L54 4" stroke="var(--metal)" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="55" cy="5" r="4" fill="var(--th)"/></g>
+${T(160,175,'topuzlu uç kumaşa bakar; birkaç dikişte bir kes','middle')}`),
+reseam:()=>svg(`${fab(20,40,280,110)}${segs(30,95,10,5,6,.05)}<path d="M120 95 Q150 82 200 95" fill="none" stroke="var(--fabE)" stroke-width="2" stroke-dasharray="3 3"/>${segs(215,95,10,5,5,.05)}
+<rect x="94" y="84" width="132" height="22" rx="6" fill="var(--tape)" opacity=".35"/>${th('M96 95 H224',3.2)}${T(160,130,'1,5 cm önceden başla, 1,5 cm sonra bitir','middle')}`),
+hem:()=>svg(`<path d="M110 10 L210 10 L226 176 L94 176Z" fill="var(--bob)" opacity=".85"/><line x1="96" y1="150" x2="224" y2="150" stroke="var(--tape)" stroke-width="3"/>
+<line x1="94" y1="176" x2="230" y2="176" stroke="var(--th)" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="98" y1="124" x2="222" y2="124" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+${T(232,128,'yeni boy çizgisi')}${T(232,154,'+ 4 cm kıvırma')}${T(236,180,'kesim')}${T(30,40,'ayakkabıyla')}${T(30,54,'giyip işaretle')}`),
+patch:()=>svg(`${fab(20,20,280,150)}<rect x="90" y="50" width="140" height="90" fill="none" stroke="var(--ink)" stroke-dasharray="5 4" opacity=".5"/><ellipse cx="160" cy="95" rx="30" ry="18" fill="var(--bg)" stroke="var(--fabE)"/>
+<rect x="110" y="62" width="100" height="66" rx="4" fill="var(--den2)" opacity=".9"/>${th(Array.from({length:12},(_,i)=>`${i?'L':'M'}${110+i*9.1} ${i%2?62:68}`).join(' ')+' '+Array.from({length:12},(_,i)=>`${i?'L':'M'}${110+i*9.1} ${i%2?128:122}`).join(' '))}
+${T(160,160,'arkada ütü telası (kesik çizgi), üstte zikzaklı yama','middle')}`),
+zipper:()=>svg(`${fab(20,10,280,170)}<rect x="146" y="10" width="28" height="170" fill="var(--den2)"/>${Array.from({length:16},(_,i)=>`<rect x="${i%2?160:152}" y="${16+i*10}" width="8" height="6" fill="var(--metal)"/>`).join('')}
+<rect x="150" y="110" width="20" height="30" rx="4" fill="var(--tape)"/>${th('M184 14 V176',2.8)}<rect x="186" y="40" width="40" height="44" rx="6" fill="var(--metal)" opacity=".6"/>${T(206,100,'fermuar ayağı','middle')}${T(30,130,'kaydırıcıya gelince:')}${T(30,144,'iğne batık, ayak kalk,')}${T(30,158,'kaydırıcıyı it')}`),
+measure:()=>svg(`<circle cx="120" cy="22" r="14" fill="var(--fab2)"/><path d="M98 40 Q120 34 142 40 L150 76 Q140 92 146 108 L154 150 L132 182 H108 L86 150 L94 108 Q100 92 90 76Z" fill="var(--fab2)"/>
+${[[68,'göğüs: en dolgun yer'],[94,'bel: en ince yer'],[122,'basen: en geniş yer']].map(([y,s],i)=>`<line class="sg" style="animation-delay:${i*.3}s" x1="${i==1?96:88}" y1="${y}" x2="${i==1?144:152}" y2="${y}" stroke="var(--tape)" stroke-width="5" stroke-linecap="round"/><line x1="160" y1="${y}" x2="178" y2="${y}" stroke="var(--ink)" opacity=".4"/>${T(184,y+4,s)}`).join('')}${T(184,160,'mezura yere paralel,')}${T(184,174,'bir parmak bolluk')}`),
+pattern:()=>svg(`<path d="M70 20 H190 L230 170 H70Z" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><path d="M80 30 H182 L218 160 H80Z" fill="none" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/>
+<line x1="70" y1="20" x2="70" y2="170" stroke="var(--th)" stroke-width="4"/>${arrow(52,150,52,40,'var(--th)')}${T(20,100,'kat yeri')}
+${arrow(140,60,140,140)}${arrow(140,140,140,60)}<path d="M206 92 l10 -4 l2 10z" fill="var(--ink)"/>${T(240,96,'çentik')}${T(150,104,'düz boy')}${T(236,40,'kesik çizgi:')}${T(236,54,'dikiş hattı')}`),
+layout:()=>svg(`<rect x="20" y="20" width="280" height="150" fill="var(--card)" stroke="var(--fabE)" stroke-width="2"/><line x1="20" y1="20" x2="300" y2="20" stroke="var(--th)" stroke-width="4"/><line x1="20" y1="170" x2="300" y2="170" stroke="var(--fabE)" stroke-width="6" stroke-dasharray="2 3"/>
+<path d="M40 20 H120 L136 120 H40Z" fill="var(--fab2)"/><path d="M160 20 H240 L256 120 H160Z" fill="var(--fab2)"/>${arrow(80,40,80,100)}${arrow(200,40,200,100)}
+${T(160,13,'kat yeri (kumaş yüz yüze katlı)','middle')}${T(160,150,'kumaş kenarı (kenar) — düz boy oklarına paralel','middle')}`),
+pillow:()=>svg(`<rect x="10" y="60" width="300" height="80" fill="var(--card)" stroke="var(--fabE)" stroke-width="2"/><line x1="10" y1="60" x2="10" y2="140" stroke="var(--th)" stroke-width="4"/><line x1="310" y1="60" x2="310" y2="140" stroke="var(--th)" stroke-width="4"/>
+<line x1="106" y1="60" x2="106" y2="140" stroke="var(--ink)" stroke-dasharray="5 4"/><line x1="232" y1="60" x2="232" y2="140" stroke="var(--ink)" stroke-dasharray="5 4"/>
+${arrow(30,100,96,100)}${arrow(290,100,242,100)}${T(160,40,'95 × 42 cm (40×40 yastık için)','middle')}${T(160,168,'kırmızı: kıvrılıp dikilen kenar · kesik: katlama','middle')}${T(170,104,'yüz yukarı','middle')}`),
+bag:()=>svg(`<path d="M90 70 H230 L240 176 H80Z" fill="var(--tape)"/><path d="M120 70 Q120 14 160 14 Q200 14 200 70" fill="none" stroke="var(--den2)" stroke-width="10"/>
+${th('M86 80 L82 172 M234 80 L238 172 M84 170 H236',2.2)}<line x1="90" y1="84" x2="230" y2="84" stroke="#1b1b1b" stroke-dasharray="4 3"/>${T(250,90,'3 cm kıvrım')}${T(250,150,'yan + alt')}${T(250,164,'dikişi')}${T(20,40,'saplar 2 kat')}${T(20,54,'ayrıca çatkı')}`),
+skirt:()=>svg(`<path d="M100 30 H220 L260 176 H60Z" fill="var(--th)" opacity=".85"/><rect x="100" y="30" width="120" height="18" fill="var(--den2)"/><line x1="104" y1="39" x2="216" y2="39" stroke="#fff" stroke-width="3" stroke-dasharray="6 3"/>
+<g transform="translate(218 39)"><path d="M0 0 H22 Q28 0 28 6 Q28 12 22 12 H4" fill="none" stroke="var(--metal)" stroke-width="3"/></g>${T(250,30,'lastik kanalı')}${T(250,62,'çengelli iğne')}${T(160,120,'yan dikişler','middle')}${T(160,170,'etek ucu 3 cm','middle')}`)
+};
+const ICON={el:IL.running,mk:IL.machine,ta:IL.hem,ka:IL.pattern};
+const heroSvg=()=>`<svg class="hero" viewBox="0 0 600 120" preserveAspectRatio="xMidYMid meet"><rect x="0" y="22" width="600" height="76" rx="10" fill="rgba(255,255,255,.08)"/><line x1="0" y1="34" x2="600" y2="34" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 5"/><line x1="0" y1="86" x2="600" y2="86" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 5"/>
+${Array.from({length:16},(_,i)=>`<line class="sg" style="animation-delay:${(i*.12).toFixed(2)}s" x1="${30+i*30}" y1="60" x2="${46+i*30}" y2="60" stroke="var(--th)" stroke-width="4" stroke-linecap="round"/>`).join('')}
+<g transform="translate(510 60) rotate(-12)"><path d="M0 -4 L80 0 L0 4 Q-6 0 0 -4Z" fill="#dfe6ef"/></g><path d="M512 58 C480 20 420 18 400 10" fill="none" stroke="var(--th)" stroke-width="3"/><rect x="0" y="100" width="600" height="14" fill="var(--tape)"/>${Array.from({length:60},(_,i)=>`<line x1="${i*10}" y1="100" x2="${i*10}" y2="${i%5?105:110}" stroke="#1b1b1b" stroke-width="1"/>`).join('')}</svg>`;
+
+/* ---------- içerik ---------- */
+const CH=[
+{id:'el',t:'Elde dikiş temelleri',s:'İğne, iplik ve altı temel el dikişi',L:[
+{id:'el1',t:'Malzemeler ve iğneye iplik takma',d:'5 dk',m:['El dikiş iğneleri','Polyester iplik','Kumaş makası','Toplu iğne','Mezura','Terzi tebeşiri'],S:[
+['Temel çantanı hazırla','Başlangıç için karışık numaralı el dikiş iğnesi, polyester iplik (beyaz, siyah, lacivert ve kontrast bir renk), yalnızca kumaşa ayrılmış bir makas, küçük iplik makası, dikiş sökücü, toplu iğne, mezura ve terzi tebeşiri yeter.','kit'],
+['İpliği doğru boyda kes','Makaradan yaklaşık 50–60 cm (kol boyu) iplik çek ve keskin makasla eğik kes. Daha uzun iplik düğümlenir ve tüylenir; eğik uç iğne deliğinden kolay geçer.','needle'],
+['İğneye geçir','İpliğin ucunu parmaklarınla düzleştir, iğneyi ışığa tutarak delikten geçir. Zorlanırsan iğneyi ipliğe doğru it ya da tel iplik takma aparatı kullan.','needle'],
+['Tek kat mı, çift kat mı?','Hafif işlerde ipliği tek kat kullan; kısa ucu 10 cm bırak. Düğme gibi sağlam olması gereken işlerde iki ucu birleştirip çift kat düğümle.','needle']],tip:'İpliği makaradan çıktığı uçtan iğneye geçirirsen daha az burulur.'},
+{id:'el2',t:'Başlangıç ve bitiş düğümü',d:'4 dk',m:['İğneye takılı iplik','Kumaş parçası'],S:[
+['Başlangıç düğümü','İpliğin ucunu işaret parmağına 2–3 kez sar. Başparmağınla sargıyı parmak ucuna doğru yuvarla ve ipliği çekerek sık. Uçta küçük, sert bir düğüm oluşur.','knot'],
+['Bitiş düğümü','Son dikişin hemen yanında kumaştan küçük bir parça al, ipliği tamamen çekmeden ilmek bırak. İğneyi ilmeğin içinden iki kez geçir ve sıkıca çek.','endknot'],
+['Kesip temizle','Düğümden 0,5 cm sonra ipliği kes. Düğüm kumaşın ters yüzünde kalmalı; ön yüzde görünmemeli.','endknot']],tip:'Kaygan kumaşta düğüm kayarsa aynı noktaya iki kez küçük dikiş atıp sonra düğümle.'},
+{id:'el3',t:'Teyel ve düz (önlü) dikiş',d:'6 dk',m:['Kontrast renkli iplik','İki kat kumaş','Toplu iğne'],S:[
+['Teyel at','Teyel, makineden önce parçaları geçici tutturur. 1–1,5 cm uzunlukta dikiş ve aralık bırak, kontrast renk kullan ve düğümü gevşek at; sonradan kolayca çekilir.','baste'],
+['Düz dikiş','İğneyi 3–4 mm aralıklarla kumaşa batırıp çıkar. Hızlanmak için 3–4 batışı iğnenin üstüne toplayıp sonra ipliği çek.','running'],
+['Gerginliği kontrol et','Her birkaç dikişte kumaşı parmaklarınla düzle. İpliği fazla çekersen kumaş büzülür; az çekersen dikiş sarkar.','running']],tip:'Düz dikiş büzgü için de kullanılır: ipliği bilerek çekip kumaşı toplarsın.'},
+{id:'el4',t:'Geri dikiş (iğne ardı)',d:'6 dk',m:['Tek kat iplik','Kumaş'],S:[
+['Bir ileri, bir geri','İğneyi bir dikiş boyu ileriden çıkar (1). Önceki çıkış noktasına geri dönüp bat (2). Altından iki dikiş boyu ileride tekrar çık (3).','back'],
+['Ön ve arka yüz','Ön yüzde makine dikişi gibi kesintisiz bir çizgi oluşur. Arka yüzde dikişler üst üste biner; bu yüzden çok sağlamdır.','back'],
+['Nerede kullanılır?','Makinen yoksa sökük dikmek, cep köşesi sağlamlaştırmak ve fermuar tutturmak için en uygun el dikişidir.','back']],tip:'Dikiş boylarını eşit tutmak için kumaşa tebeşirle düz bir çizgi çek.'},
+{id:'el5',t:'Gizli dikiş ve battaniye dikişi',d:'7 dk',m:['Kumaş rengine uygun iplik','Kıvrılmış kenar'],S:[
+['Gizli (baskı) dikiş','Kıvrımın içine bat ve kıvrımın içinde 5 mm ilerle. Çıktığın yerin tam karşısından ana kumaştan yalnızca 1–2 lif al. Ön yüzde neredeyse hiçbir şey görünmez.','slip'],
+['Nerede kullanılır?','Etek ve paça kıvırmaları, astar, yastık ağzı kapatma ve ters çevrilen işlerde açık kalan boşlukları kapatma.','slip'],
+['Battaniye dikişi','Kenardan 5 mm içeriden bat, iğneyi ipliğin oluşturduğu ilmeğin içinden geçirerek çıkar. Keçe işlerinde ve tiftiklenen kenarları tutturmada kullanılır.','blanket']],tip:'Gizli dikişte ipliği sıkma; sıkılan dikiş ön yüzde çukur bırakır.'},
+{id:'el6',t:'Düğme dikme',d:'6 dk',m:['Düğme','Çift kat iplik','Kibrit veya toplu iğne'],S:[
+['Yerini işaretle','Düğme iliğini üst üste getirip ilik ortasından tebeşirle nokta koy. İpliği çift kat düğümle ve işaretin üstüne küçük bir dikiş at.','button'],
+['Ayak payı bırak','Düğmenin üstüne bir kibrit ya da toplu iğne koy ve deliklerden 4–6 kez geç. Dört delikli düğmede çapraz veya paralel dikebilirsin.','button'],
+['Ayak yap ve bitir','Kibriti çek, düğmeyi kaldır. İpliği düğme ile kumaş arasında 3–4 kez sar; bu ayak düğmenin iliğe rahat girmesini sağlar. İğneyi tersine geçirip düğümle.','shank']],tip:'Kalın kaban kumaşlarında kibrit yerine iki kibrit kullan; ayak daha uzun olur.'}],
+Q:[['Elde dikerken iplik boyu en çok ne kadar olmalı?',['20 cm','50–60 cm','1,5 metre'],1,'Kol boyu iplik düğümlenmeden rahat çalışılır.'],
+['Ön yüzde makine dikişine en çok benzeyen el dikişi hangisidir?',['Teyel','Geri dikiş','Battaniye dikişi'],1,'Geri dikiş kesintisiz bir çizgi oluşturur.'],
+['Paça kıvırmasında ön yüzde görünmeyen dikiş hangisidir?',['Gizli dikiş','Düz dikiş','Zikzak'],0,'Gizli dikiş ana kumaştan yalnızca 1–2 lif alır.'],
+['Düğmenin altına kibrit koymanın amacı nedir?',['Düğmeyi süslemek','Ayak payı bırakmak','İpliği kısaltmak'],1,'Ayak, düğmenin iliğe rahat girmesini sağlar.'],
+['Teyel için hangi iplik seçilir?',['Kumaşla aynı renk','Kontrast renk','Kalın düğme ipliği'],1,'Kontrast renk sonradan kolay görülür ve sökülür.']]},
+{id:'mk',t:'Dikiş makinesi',s:'Makineyi tanı, iplik tak, ilk dikişini at',L:[
+{id:'mk1',t:'Makinenin parçaları',d:'5 dk',m:['Dikiş makinesi','Kullanım kılavuzu'],S:[
+['Parçaları tanı','1 makara pimi · 2 iplik germe kolu · 3 üst gerginlik ayarı · 4 iğne · 5 baskı ayağı ve altında transport dişlisi · 6 volan · 7 dikiş seçici · 8 dikiş uzunluğu ve geri dikiş kolu.','machine'],
+['Volanı doğru çevir','Volanı elle çevireceksen her zaman kendine doğru (saat yönünün tersine) çevir. Ters çevirmek ipliği mekiğe sıkıştırır.','machine'],
+['Güvenlik','İğne değiştirirken, iplik takarken ve ayak değiştirirken makineyi kapat ya da pedaldan ayağını çek. Parmaklarını iğne hattından en az 2 cm uzak tut.','machine']],tip:'Her makine biraz farklıdır; numaraların yerini kendi makinenin kılavuzundaki çizimle karşılaştır.'},
+{id:'mk2',t:'Masura sarma ve alt iplik',d:'7 dk',m:['Boş masura','İplik makarası'],S:[
+['Masurayı sar','Makarayı pime tak, ipliği masura sarma gerginlik diskinden geçir, ucunu masuranın deliğinden içeriden dışarı çıkar. Masurayı mile tak ve sağa it, pedala orta hızda bas.','bobbinwind'],
+['Masurayı yerleştir','Üstten yüklemeli makinelerin çoğunda masura, iplik saat yönünün tersine açılacak şekilde konur. İpliği yuvadaki yarıktan geçirip 10 cm uzun bırak.','bobbin'],
+['Alt ipliği yukarı al','Üst ipliğin ucunu tut, volanı kendine doğru bir tur çevir. İğne inip kalkınca alt iplik ilmek olarak yukarı gelir; makasla veya parmakla dışarı çek.','bobbin']],tip:'Masura eşit ve sıkı sarılmalı. Gevşek sarılmış masura kuş yuvası denen iplik yığılmasına yol açar.'},
+{id:'mk3',t:'Üst iplik takma',d:'6 dk',m:['İplik makarası'],S:[
+['Önce ayağı kaldır','Baskı ayağını mutlaka kaldır: ayak inikken gerginlik diskleri kapalı kalır ve iplik disklerin arasına girmez. Volanı çevirerek iğneyi en üst noktaya getir.','threadpath'],
+['Yolu takip et','1 makara → 2 üst kılavuz → 3 gerginlik kanalından aşağı → 4 kanalın dibinden dönüp yukarı → 5 iplik germe kolunun gözünden geç → 6 tekrar aşağı, iğne mili kılavuzundan geçip iğne deliğine.','threadpath'],
+['İğneye geçir','Çoğu makinede iğne önden arkaya geçirilir (bazı eski modellerde soldan sağa). Ucu 15 cm bırak ve iki ipliği de ayağın altından arkaya al.','threadpath']],tip:'Dikiş bozuksa önce gerginliğe değil, iplik takışına bak: hataların çoğu yanlış takılmış üst iplikten çıkar.'},
+{id:'mk4',t:'İlk düz dikiş',d:'8 dk',m:['Pamuklu deneme kumaşı','Toplu iğne'],S:[
+['Ayarları yap','Düz dikiş seç, dikiş uzunluğunu 2,5 mm, üst gerginliği 4 civarına getir. Önce tek kat deneme kumaşında dene.','seam'],
+['Kenarı hizala ve başla','Kumaşı ayağın altına koy, kenarı iğne plakasındaki 1 cm çizgisine dayat. 3–4 dikiş at, geri dikiş koluna basıp 3–4 dikiş geri gel, sonra ileri devam et.','seam'],
+['Kumaşı itme, yönlendir','Kumaşı transport dişlisi çeker; sen yalnızca çizgide tut. Sonda yine 3–4 dikiş geri gel, iğneyi en üste kaldırıp ipliği kes.','seam'],
+['Köşe dönme','Köşeye 1 cm kala dur, iğne kumaşa batık kalsın. Ayağı kaldır, kumaşı 90° döndür, ayağı indir ve devam et.','corner']],tip:'Toplu iğneleri dikiş hattına dik tak ve iğne gelmeden çıkar; üzerinden dikmek iğneyi kırabilir.'},
+{id:'mk5',t:'Zikzak ve kenar temizleme',d:'5 dk',m:['Kesik kenarlı kumaş'],S:[
+['Zikzak seç','Genişliği 3–5, uzunluğu 1,5–2 mm yap. Bu ayar kesik kenarın tiftiklenmesini önler (sürfile).','zigzag'],
+['Kenarın üstünden geç','Kumaşı, zikzağın sağ batışı kumaşın hemen dışına düşecek şekilde yerleştir. İplik kenarı sarar.','zigzag'],
+['Streç kumaşta','Penye gibi esneyen kumaşlarda dar zikzak (genişlik 0,5–1) veya makinendeki streç dikişi kullan; düz dikiş esneyince kopar.','zigzag']],tip:'Dikiş paylarını açarak ütülemeden önce her birini ayrı ayrı sürfile et.'},
+{id:'mk6',t:'Gerginlik ve dikiş kontrolü',d:'6 dk',m:['Deneme kumaşı','Farklı renk üst ve alt iplik'],S:[
+['Dengeli dikiş','Üst ve alt iplik farklı renkteyken dene. Dengeli dikişte iki iplik kumaşın ortasında kilitlenir; iki yüzde de yalnızca kendi rengin görünür.','tension'],
+['Üst yüzde alt iplik görünüyorsa','Üst gerginlik fazla sıkı. Ayarı birer kademe düşür (ör. 4 → 3) ve tekrar dene.','tension'],
+['Alt yüzde ilmekler varsa','Üst gerginlik gevşek ya da üst iplik disklere girmemiş. Önce ayağı kaldırıp ipliği yeniden tak, düzelmezse gerginliği artır.','tension']],tip:'Alt mekik gerginliğine (vidası) ancak üst ayar ve iplik takışı denendikten sonra, çeyrek tur adımlarla dokun.'}],
+Q:[['Üst ipliği takarken baskı ayağı nasıl olmalı?',['İnik','Kalkık','Fark etmez'],1,'Ayak inikken gerginlik diskleri kapalıdır, iplik oturmaz.'],
+['Volan hangi yöne çevrilir?',['Kendine doğru','Kendinden uzağa','İki yöne de'],0,'Ters çevirmek ipliği mekiğe sıkıştırır.'],
+['Kumaşın üst yüzünde alt ipliğin noktaları görünüyor. Ne yaparsın?',['Üst gerginliği azaltırım','Üst gerginliği artırırım','Dikişi uzatırım'],0,'Üst iplik fazla sıkı olduğu için alt ipliği yukarı çekiyordur.'],
+['Dikişin başında ve sonunda neden geri dikiş yapılır?',['Süs için','Dikiş açılmasın diye','Kumaş kaysın diye'],1,'Geri dikiş ipliği kilitler.'],
+['Penye kumaşı hangi dikişle birleştirirsin?',['Uzun düz dikiş','Dar zikzak veya streç dikiş','Teyel'],1,'Esneyen kumaşta dikiş de esnemeli.']]},
+{id:'ta',t:'Tadilat ve onarım',s:'Sökük, paça, yama ve fermuar',L:[
+{id:'ta1',t:'Dikiş sökme',d:'4 dk',m:['Dikiş sökücü','Cımbız'],S:[
+['Sökücüyü tanı','Sökücünün sivri ucu ipliğin altına girer, içteki keskin kavis keser. Topuzlu kısım kumaş tarafında kalırsa kumaşı kesmezsin.','ripper'],
+['Birkaç dikişte bir kes','Bir yüzde her 3–4 dikişte bir ipliği kes. Sonra öteki yüzden ipliği çektiğinde dikiş kolayca açılır.','ripper'],
+['Temizle','Kalan kısa iplikleri cımbızla ya da bantla al. Eski dikiş deliklerini buharlı ütüyle kapat.','ripper']],tip:'Sökücüyü iki kumaşın arasına sokup hızla kaydırmak kolay görünür ama kumaşı yırtar.'},
+{id:'ta2',t:'Söküğü (açılan dikişi) dikme',d:'5 dk',m:['Uygun renk iplik','Toplu iğne'],S:[
+['Ters çevir ve iğnele','Giysiyi ters çevir, açılan iki kenarı eski dikiş payında hizala ve toplu iğneyle tuttur.','reseam'],
+['Sağlam dik','Açıklığın 1,5 cm öncesinden, eski dikiş hattının tam üstünden başla. Makinede düz dikiş, elde geri dikiş kullan. Açıklığı 1,5 cm geçince bitir.','reseam'],
+['Kontrol et','Ütüle, giysiyi düz çevir ve dikişi hafifçe çekerek kontrol et. Esneyen kumaşta dar zikzak kullanmayı unutma.','reseam']],tip:'Kumaşın kendisi yırtılmışsa (dikiş yerinden değil) sökük değil yama gerekir.'},
+{id:'ta3',t:'Pantolon paçası kısaltma',d:'10 dk',m:['Terzi tebeşiri','Toplu iğne','Mezura','Ütü'],S:[
+['Doğru ölç','Pantolonu birlikte giyilecek ayakkabıyla giy. Paçayı istenen boya kıvırıp toplu iğneyle işaretle; iki paçayı ayrı ölç, bacaklar eşit olmayabilir.','hem'],
+['Çiz ve kes','Pantolonu çıkar, yeni boy çizgisini tebeşirle çiz. Altına 4 cm kıvırma payı ekle ve fazlasını kes.','hem'],
+['Sürfile ve kıvır','Kesik kenarı zikzakla temizle, 4 cm içeri kıvırıp ütüle ve toplu iğneyle tuttur.','hem'],
+['Dik','Kumaş pantolonda gizli dikiş, kot ve keten gibi gündelik kumaşta kenara 3 cm mesafeden makine dikişi kullan.','hem']],tip:'Kotun orijinal paça görüntüsünü korumak için eski paçayı kesmeden yukarı katlayıp dikiş hattının hemen altından dikebilir, fazlasını içte kesebilirsin.'},
+{id:'ta4',t:'Yama ve delik onarımı',d:'7 dk',m:['Ütü telası','Yama kumaşı','Ütü'],S:[
+['Arkadan destekle','Deliğin etrafındaki tiftikleri kes. Ters yüzden, delikten her yöne 2 cm büyük ütü telasını yapıştırıcı yüzü kumaşa gelecek şekilde ütüle.','patch'],
+['Yamayı yerleştir','Yamanın köşelerini yuvarlat (köşeler daha geç kalkar). Ön yüze ortala, toplu iğne veya teyelle tuttur.','patch'],
+['Kenarları dik','Yamanın kenarlarını sık zikzakla (uzunluk 1) dik. Elde dikiyorsan battaniye dikişi kullan.','patch']],tip:'Dizde ve dirsekte yama yapıyorsan yamayı paçayı veya kolu açarak tek kat kumaşa dik; kapalı tüpü dikmek zordur.'},
+{id:'ta5',t:'Fermuar değiştirme',d:'12 dk',m:['Aynı boyda yeni fermuar','Fermuar ayağı','Sökücü'],S:[
+['Eskisini sök','Fermuarın yerini tebeşirle işaretle veya fotoğrafla. Yalnızca fermuarı tutan dikişleri sök; bel bandı gibi çevre parçaları gerektiği kadar aç.','zipper'],
+['Yenisini tuttur','Yeni fermuarı eskisinin yerine aynı hizada yerleştir, toplu iğne veya teyelle tuttur. Fermuarı kapalıyken deneyip hizayı kontrol et.','zipper'],
+['Fermuar ayağıyla dik','Makineye fermuar ayağını tak, iğneyi dişlere 2–3 mm mesafede dik. Kaydırıcıya gelince iğne batıkken dur, ayağı kaldır, kaydırıcıyı geriye it ve devam et.','zipper']],tip:'Fermuar boyu tutmuyorsa uzun olanı alıp üstten kısaltmak, kısa olanla uğraşmaktan kolaydır.'}],
+Q:[['Sökücünün topuzlu ucu hangi tarafa bakmalı?',['Kumaşa','İpliğe','Fark etmez'],0,'Topuz kumaşı korur.'],
+['Paça kısaltırken yeni boy çizgisinin altına kaç cm pay bırakılır?',['1 cm','4 cm','10 cm'],1,'4 cm kıvırma payı paçaya ağırlık ve düzgün düşüş verir.'],
+['Açılan dikişi kapatırken nereden başlarsın?',['Açıklığın tam başından','Açıklığın 1,5 cm öncesinden','Açıklığın ortasından'],1,'Sağlam eski dikişe binmek yeni dikişi kilitler.'],
+['Yamanın köşeleri neden yuvarlatılır?',['Daha az kumaş harcamak için','Köşeler geç kalksın diye','Ütülemek kolay olsun diye'],1,'Sivri köşe ilk yıkamada kalkar.'],
+['Fermuar dikerken kaydırıcıya gelince ne yaparsın?',['Üstünden dikerim','İğne batıkken durur, ayağı kaldırıp kaydırıcıyı iterim','İpliği keserim'],1,'Böylece dikiş hattı bozulmaz.']]},
+{id:'ka',t:'Kalıp ve basit projeler',s:'Ölçü, kalıp, kesim ve üç ilk proje',L:[
+{id:'ka1',t:'Ölçü alma',d:'6 dk',m:['Mezura','Not defteri'],S:[
+['Doğru giysiyle ölç','İnce bir giysi veya iç çamaşırıyla, dik ve rahat dur. Ölçüyü başka biri alırsa daha doğru olur.','measure'],
+['Üç temel çevre','Göğüs: en dolgun yerden. Bel: en ince yerden (genellikle göbek deliğinin biraz üstü). Basen: kalçanın en geniş yerinden.','measure'],
+['Mezurayı sıkma','Mezura yere paralel dursun, araya bir parmak sığsın. Ölçüleri cm olarak yaz ve tarih at; ölçüler zamanla değişir.','measure']],tip:'Bel hizasını bulmak için bele ince bir lastik bağla; lastik kendi kendine en ince yere oturur.'},
+{id:'ka2',t:'Kalıp okuma',d:'7 dk',m:['Hazır kalıp veya kalıp kâğıdı'],S:[
+['Düz boy oku','Kalıptaki uzun ok düz boydur (iplik yönü). Ok her zaman kumaşın kenarına (kenar) paralel yerleştirilir; yoksa giysi yamuk düşer.','pattern'],
+['Kat yeri ve çentikler','"Kat yeri" yazan kenar kumaşın katlandığı yere konur, o kenar kesilmez. Çentikler (küçük üçgenler) parçaların hangi noktada eşleşeceğini gösterir.','pattern'],
+['Dikiş payı dahil mi?','Kalıbın üzerindeki açıklamaya bak. Pay dahil değilse kesimde kenarlara genellikle 1–1,5 cm, etek ucuna 3–4 cm pay ekle.','pattern']],tip:'Çentikleri kumaşa dışa doğru küçük üçgenler olarak kes ya da 3 mm içe doğru çit.'},
+{id:'ka3',t:'Kumaş hazırlama ve kesim',d:'8 dk',m:['Kumaş','Kumaş makası','Terzi tebeşiri','Ağırlık veya toplu iğne'],S:[
+['Önce yıka ve ütüle','Pamuklu ve keten kumaşlar ilk yıkamada çekebilir. Dikmeden önce giysiyi nasıl yıkayacaksan kumaşı öyle yıka, kurut ve ütüle.','layout'],
+['Katla ve yerleştir','Kumaşı yüz yüze, kenarlar üst üste gelecek şekilde ikiye katla. Kalıpları düz boy okları kenara paralel olacak şekilde diz; mezurayla okun iki ucundan kenara mesafeyi ölç, eşit olmalı.','layout'],
+['Çiz ve kes','Kalıbı tebeşirle çiz veya iğneyle tuttur. Uzun, kesintisiz makas darbeleriyle, kumaşı kaldırmadan masada kes.','layout']],tip:'Kumaş makasıyla kâğıt kesme; kâğıt makasın ağzını çabuk köreltir.'},
+{id:'ka4',t:'Proje: zarf yastık kılıfı',d:'25 dk',m:['95 × 42 cm kumaş (40×40 yastık)','Uygun iplik','Ütü'],S:[
+['Kes','40×40 cm yastık için 95 cm boyunda, 42 cm eninde tek parça kes. Formül: en = yastık + 2 cm; boy = 2 × yastık + 15 cm.','pillow'],
+['Kısa kenarları kıvır','İki kısa kenarı 1 cm, sonra tekrar 1 cm kıvır, ütüle ve kenardan 0,8 cm mesafede dik.','pillow'],
+['Zarf gibi katla','Kumaşı yüzü yukarı gelecek şekilde ser. Kenarları ortada yaklaşık 10 cm üst üste binecek şekilde katla; katlanmış boy 40 cm olsun. Toplu iğneyle tuttur.','pillow'],
+['Yanları dik ve çevir','Açık iki yanı 1 cm paydan dik, başta ve sonda geri dikiş yap. Köşeleri çapraz kırp, sürfile et, ters çevir ve ütüle.','pillow']],tip:'Ölçü hesaplayıcı (Araçlar sekmesi) farklı yastık boyları için kesim ölçüsünü verir.'},
+{id:'ka5',t:'Proje: bez çanta',d:'35 dk',m:['Kanvas veya kalın pamuklu','İplik','Ütü'],S:[
+['Parçaları kes','Gövde için 2 adet 42 × 47 cm (40 × 42 cm bitmiş çanta, 1 cm yan ve alt pay, 4 cm üst kıvrım), saplar için 2 adet 10 × 62 cm şerit kes.','bag'],
+['Sapları hazırla','Şeridi uzunlamasına ortadan katla, ütüle. Açıp iki kenarı ortadaki çizgiye katla, tekrar ortadan katla: 2,5 cm genişliğinde dört kat sap olur. İki kenarından dik.','bag'],
+['Gövdeyi dik','Gövde parçalarını yüz yüze koy, yanları ve altı 1 cm paydan dik, payları sürfile et.','bag'],
+['Ağzı kıvır, sapları tak','Üst kenarı önce 1 cm, sonra 3 cm içe kıvır. Sapların uçlarını kenardan 10 cm içeride kıvrımın altına sok, ağzı dik. Sapları yukarı kaldırıp kare ve çarpı dikişle sağlamlaştır.','bag']],tip:'Çantaya düz dip vermek için alt köşeleri üçgen şeklinde açıp köşeden 5 cm içeriden dik.'},
+{id:'ka6',t:'Proje: lastikli etek',d:'45 dk',m:['Kumaş (Araçlar sekmesinde hesapla)','2,5 cm bel lastiği','Çengelli iğne'],S:[
+['Ölç ve kes','İki dikdörtgen panel kes. Her panelin eni = basen × 0,75 + 2 cm; boyu = istenen boy + 4 cm lastik kanalı + 3 cm etek ucu. Lastik boyu ≈ bel − 8 cm.','skirt'],
+['Yanları dik','Panelleri yüz yüze koyup iki yanı 1 cm paydan dik, payları sürfile et ve ütüle.','skirt'],
+['Kanalı yap','Bel kenarını 1 cm, sonra 3 cm içe kıvır. Kenarından dik ama 4 cm boşluk bırak.','skirt'],
+['Lastiği geçir ve bitir','Lastiği çengelli iğneyle kanaldan geçir, uçlarını 2 cm bindirip zikzakla birleştir. Boşluğu kapat. Etek ucunu 1 + 2 cm kıvırıp dik.','skirt']],tip:'Lastiği kesmeden önce bele sarıp rahatlığını dene; bel ölçüsünden 5–10 cm kısa olması normaldir.'}],
+Q:[['Bel ölçüsü nereden alınır?',['Kalçanın en geniş yerinden','Belin en ince yerinden','Göğsün altından'],1,'Bel, gövdenin en ince yeridir.'],
+['Kalıptaki düz boy oku neye paralel olmalı?',['Kumaşın kenarına','Kesim kenarına','Masaya'],0,'Kumaş kenarı düz boy yönündedir.'],
+['"Kat yeri" yazan kalıp kenarı ne yapılır?',['Kesilir','Kumaşın katına yerleştirilir, kesilmez','Dikiş payı eklenir'],1,'Böylece simetrik tek parça çıkar.'],
+['40×40 yastığa zarf kılıf için kumaş boyu ne olmalı?',['80 cm','95 cm','120 cm'],1,'2 × 40 + 15 = 95 cm.'],
+['Pamuklu kumaşı dikmeden önce neden yıkarız?',['Rengini açmak için','Sonradan çekmesin diye','Yumuşasın diye'],1,'Çekme dikişten önce olmalı.']]}
+];
+
+/* ---------- araç verileri ---------- */
+const FABRIC=[
+{k:'İnce ve kaygan (şifon, ipek, saten)',n:'60/8 – 70/10 Microtex',i:'İnce polyester (120 numara)',u:'2 mm',x:'Kumaşın altına kâğıt koyup birlikte dik; toplu iğneyi dikiş payına tak.'},
+{k:'Orta pamuklu (poplin, basma, keten)',n:'80/12 Universal',i:'Polyester 120',u:'2,5 mm',x:'Başlangıç için en kolay kumaş grubu.'},
+{k:'Kot ve kanvas',n:'100/16 Jeans',i:'Polyester 120; görünen dikişte kot ipliği',u:'3 mm',x:'Kalın kat geçişlerinde volanı elle çevir.'},
+{k:'Örme ve streç (penye, likralı)',n:'75/11 Stretch veya 80/12 Ballpoint',i:'Polyester 120',u:'Dar zikzak 0,5–1 × 2,5',x:'Kumaşı germeden dik; çift iğne paça için idealdir.'},
+{k:'Polar ve yün',n:'80/12 – 90/14 Universal',i:'Polyester 120',u:'3 mm',x:'Kenarlar tiftiklenmez; sürfile şart değildir.'},
+{k:'Döşemelik ve kadife',n:'100/16 – 110/18',i:'Kalın polyester',u:'3–3,5 mm',x:'Kadifede havı aynı yöne gelecek şekilde kes; yürüyen ayak kayma önler.'},
+{k:'Deri ve suni deri',n:'90/14 – 100/16 Leather',i:'Polyester veya naylon',u:'3,5 mm',x:'Toplu iğne delik bırakır; mandal kullan. Sökülen dikiş izi kalır.'},
+{k:'Tül ve organze',n:'60/8 – 70/10',i:'İnce polyester',u:'2 mm',x:'Kenarlarda Fransız dikişi kullan; zikzak tülü yırtabilir.'}];
+const TROUBLE=[
+['Üst iplik kopuyor',['İplik yanlış takılmış: ayak kalkıkken yeniden tak.','Üst gerginlik çok sıkı: bir kademe azalt.','İğne eğri, kör ya da ters takılmış: yenisini düz yüzü arkaya gelecek şekilde tak.','Kalitesiz veya eski iplik: kaliteli polyester kullan.']],
+['Alt tarafta iplik yığılıyor (kuş yuvası)',['Üst iplik gerginlik disklerine girmemiş: ayak kalkıkken yeniden tak.','Dikişe ayak indirilmeden başlanmış.','Başlarken iki ipliğin ucu arkaya doğru tutulmamış.']],
+['Dikiş atlıyor',['İğne kumaşa uygun değil: örmede ballpoint/stretch iğne kullan.','İğne körelmiş: her 8 saatlik dikişte veya her projede iğneyi değiştir.','İğne tam yukarı itilmeden takılmış.']],
+['Kumaş büzülüyor',['Dikiş çok sık: uzunluğu 2,5–3 mm yap.','Gerginlik çok sıkı: azalt.','İnce kumaşta kâğıt veya ince tela ile dik.']],
+['İğne kırılıyor',['Toplu iğnenin üzerinden dikiliyor.','Kumaş elle çekiliyor: yalnızca yönlendir.','Kalın kumaşa ince iğne: 100/16 kullan.','Ayak, seçilen dikişe uygun değil (zikzakta düz dikiş ayağı).']],
+['Kumaş ilerlemiyor',['Transport dişlisi indirilmiş (yorgan modu): kaldır.','Baskı ayağı indirilmemiş.','Dişlilerde tiftik birikmiş: plakayı açıp fırçala.']],
+['Alt iplik kopuyor',['Masura ters yerleştirilmiş veya gevşek sarılmış.','İplik masura yuvasının yarığına oturmamış.','Mekikte tiftik veya kırık iplik var: temizle.']]];
+const SIZES=[34,36,38,40,42,44,46,48,50];
+const SZ={g:[80,84,88,92,96,100,104,110,116],b:[62,66,70,74,78,82,86,92,98],h:[88,92,96,100,104,108,112,118,124]};
+
+/* ---------- durum ---------- */
+const KEY='dikisOkulu.v1';
+let P={done:{},quiz:{},last:null};
+try{const r=localStorage.getItem(KEY);if(r)P=Object.assign(P,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+let S={v:'home',ch:null,ls:null,st:0,q:null,tool:0};
+const hist=[];
+const app=document.getElementById('app'),tabs=document.getElementById('tabs');
+const allL=CH.flatMap(c=>c.L.map(l=>({...l,c})));
+const findL=id=>allL.find(l=>l.id===id);
+const chDone=c=>c.L.filter(l=>P.done[l.id]).length;
+const totalDone=()=>allL.filter(l=>P.done[l.id]).length;
+const pct=(a,b)=>Math.round(a/b*100);
+const go=(v,o={})=>{hist.push({...S});S={...S,v,...o};render();window.scrollTo(0,0)};
+const goTab=v=>{hist.length=0;S={...S,v};render();window.scrollTo(0,0)};
+window.appBack=()=>{if(document.querySelector('.dlg')){document.querySelector('.dlg').remove();return true}if(!hist.length)return false;S=hist.pop();render();return true};
+
+const BADGES=[
+{t:'İlk ilmek',d:'İlk dersini bitir',ok:()=>totalDone()>=1,c:'var(--tape)'},
+...CH.map(c=>({t:c.t.split(' ')[0]+' ustası',d:c.t+': tüm dersler ve test %80+',ok:()=>chDone(c)===c.L.length&&(P.quiz[c.id]||0)>=80,c:'var(--th)'})),
+{t:'Test meraklısı',d:'Dört testi de çöz',ok:()=>CH.every(c=>P.quiz[c.id]!=null),c:'var(--bob)'},
+{t:'Dolu masura',d:'Tüm dersleri bitir',ok:()=>totalDone()===allL.length,c:'var(--ok)'}];
+const badgeSvg=c=>`<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="${c}"/><circle cx="28" cy="28" r="20" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><rect x="20" y="16" width="16" height="24" rx="3" fill="#fff" opacity=".9"/><path d="M20 22 H36 M20 28 H36 M20 34 H36" stroke="${c}" stroke-width="2"/></svg>`;
+
+/* ---------- görünümler ---------- */
+const head=(title,sub,backBtn=true)=>`<header class="band"><div class="wrap">${backBtn?'<button class="back" data-a="back">← Geri</button>':''}<h1 style="font-size:clamp(26px,6vw,36px)">${title}</h1>${sub?`<p>${sub}</p>`:''}</div></header>`;
+
+function vHome(){
+  const d=totalDone(),n=allL.length;const nxt=allL.find(l=>!P.done[l.id]);const cont=P.last&&!P.done[P.last]?findL(P.last):nxt;
+  return `<header class="band"><div class="wrap"><h1>Dikiş Okulu</h1><p>İğneye iplik takmaktan ilk eteğine kadar, adım adım.</p>${heroSvg()}
+  <div class="bar"><i style="width:${pct(d,n)}%"></i></div>
+  <div class="stats"><div><b>${d}/${n}</b>ders</div><div><b>%${pct(d,n)}</b>ilerleme</div><div><b>${BADGES.filter(b=>b.ok()).length}</b>rozet</div></div>
+  ${cont?`<div class="row" style="margin-top:14px"><button class="btn" data-a="lesson" data-id="${cont.id}">${d?'Devam et':'Başla'}: ${cont.t}</button></div>`:'<p style="margin-top:12px"><b>Tüm dersleri bitirdin.</b> Projelere geri dönüp yeni kumaşlarla dene.</p>'}
+  </div></header><main class="wrap"><div class="sec">Bölümler</div>
+  ${CH.map(c=>`<button class="ch" data-a="chapter" data-id="${c.id}"><span class="ic">${ICON[c.id]().replace('<svg','<svg width="58" height="40"')}</span><span><h3>${c.t}</h3><small>${c.s} · ${chDone(c)}/${c.L.length} ders${P.quiz[c.id]!=null?` · test %${P.quiz[c.id]}`:''}</small><span class="bar"><i style="width:${pct(chDone(c),c.L.length)}%"></i></span></span></button>`).join('')}
+  </main>`;
+}
+function vChapter(){
+  const c=CH.find(x=>x.id===S.ch);
+  return head(c.t,`${c.s} · ${chDone(c)}/${c.L.length} ders tamam`)+`<main class="wrap">
+  ${c.L.map((l,i)=>`<button class="ls ${P.done[l.id]?'dn':''}" data-a="lesson" data-id="${l.id}"><span class="n">${P.done[l.id]?'✓':i+1}</span><span>${l.t}</span><span class="m">${l.d}</span></button>`).join('')}
+  <div class="card" style="margin-top:18px"><h3>Bölüm testi</h3><p class="exp">${c.Q.length} soru. %80 ve üstü, dersleri de bitirdiysen rozet kazandırır.${P.quiz[c.id]!=null?` En iyi sonucun: <b>%${P.quiz[c.id]}</b>`:''}</p><button class="btn" data-a="quiz" data-id="${c.id}">Teste başla</button></div></main>`;
+}
+function vLesson(){
+  const l=findL(S.ls),st=l.S[S.st],last=S.st===l.S.length-1;
+  return head(l.t,`${l.c.t} · ${l.d}`)+`<main class="wrap">
+  ${S.st===0?`<div class="chips">${l.m.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
+  <div class="dots">${l.S.map((_,i)=>`<i class="${i<=S.st?'on':''}"></i>`).join('')}</div>
+  <div class="lesson"><div class="ill" aria-label="${st[0]} çizimi">${IL[st[2]]()}</div>
+  <div><div class="note">Adım ${S.st+1} / ${l.S.length}</div><h2 style="margin:4px 0 8px">${st[0]}</h2><p style="margin:0">${st[1]}</p>
+  ${last&&l.tip?`<div class="tip"><b>Usta ipucu: </b>${l.tip}</div>`:''}
+  <div class="row" style="margin-top:16px">${S.st>0?'<button class="btn2" data-a="prev">← Önceki</button>':''}${last?`<button class="btn" data-a="finish">${P.done[l.id]?'Tekrar tamamlandı ✓':'Dersi tamamla ✓'}</button>`:'<button class="btn" data-a="next">Sonraki adım →</button>'}</div></div></div></main>`;
+}
+function vQuiz(){
+  const c=CH.find(x=>x.id===S.ch),q=S.q;
+  if(q.i>=c.Q.length){const sc=pct(q.ok,c.Q.length);
+    return head(c.t+' testi','Sonuç')+`<main class="wrap"><div class="card"><div class="big">%${sc}</div><p>${q.ok} / ${c.Q.length} doğru. ${sc>=80?'Çok iyi! Bu bölümü kavradın.':'Yanlış yaptığın konuların derslerine bir kez daha göz at.'}</p>
+    <div class="row"><button class="btn" data-a="quiz" data-id="${c.id}">Yeniden çöz</button><button class="btn2" data-a="back">Bölüme dön</button></div></div></main>`}
+  const [qs,opts,ans,ex]=c.Q[q.i];
+  return head(c.t+' testi',`Soru ${q.i+1} / ${c.Q.length}`)+`<main class="wrap"><div class="dots">${c.Q.map((_,i)=>`<i class="${i<=q.i?'on':''}"></i>`).join('')}</div>
+  <div class="card"><h2 style="margin-bottom:8px">${qs}</h2>${opts.map((o,i)=>`<button class="opt ${q.pick!=null?(i===ans?'r':i===q.pick?'w':''):''}" data-a="pick" data-i="${i}" ${q.pick!=null?'disabled':''}>${o}</button>`).join('')}
+  ${q.pick!=null?`<p class="exp"><b>${q.pick===ans?'Doğru.':'Doğrusu işaretli.'}</b> ${ex}</p><button class="btn" data-a="qnext">${q.i===c.Q.length-1?'Sonucu gör':'Sonraki soru →'}</button>`:''}</div></main>`;
+}
+const TOOLS=['Kumaş eşleştirici','Sorun çözücü','Beden bulucu','Kesim hesabı'];
+function vTools(){
+  let b='';
+  if(S.tool===0)b=`<label for="fk">Kumaş türü</label><select id="fk">${FABRIC.map((f,i)=>`<option value="${i}">${f.k}</option>`).join('')}</select><div class="res" id="fr"></div>`;
+  if(S.tool===1)b=`<p class="exp">Belirtiye dokun, olası nedenler sırasıyla açılır. İlk maddeden başla.</p>${TROUBLE.map(([t,l])=>`<details><summary>${t}</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}`;
+  if(S.tool===2)b=`<div class="grid2"><div><label for="sg">Göğüs (cm)</label><input id="sg" type="number" inputmode="decimal" value="94"></div><div><label for="sb">Bel (cm)</label><input id="sb" type="number" inputmode="decimal" value="76"></div><div><label for="sh">Basen (cm)</label><input id="sh" type="number" inputmode="decimal" value="102"></div></div><div class="res" id="sr"></div><p class="note">Kadın kalıpları için yaklaşık TR beden tablosu; kalıp markaları farklılık gösterir, her zaman kalıbın kendi tablosuna bak.</p>`;
+  if(S.tool===3)b=`<label for="pk">Proje</label><select id="pk"><option value="y">Zarf yastık kılıfı</option><option value="c">Bez çanta</option><option value="e">Lastikli etek</option></select><div class="grid2" id="pin"></div><div class="res" id="pr"></div>`;
+  return head('Araçlar','Dikerken yanında dursun',false)+`<main class="wrap"><div class="seg">${TOOLS.map((t,i)=>`<button class="${i===S.tool?'on':''}" data-a="tool" data-i="${i}">${t}</button>`).join('')}</div><div style="margin-top:12px">${b}</div></main>`;
+}
+function vProg(){
+  const d=totalDone(),n=allL.length;
+  return head('İlerleme',`${d}/${n} ders · %${pct(d,n)}`,false)+`<main class="wrap"><div class="bar"><i style="width:${pct(d,n)}%"></i></div>
+  <div class="sec">Rozetler</div><div class="badges">${BADGES.map(b=>`<div class="bd ${b.ok()?'':'off'}">${badgeSvg(b.c)}<div><b>${b.t}</b></div><div class="note">${b.d}</div></div>`).join('')}</div>
+  <div class="sec">Bölümler</div>${CH.map(c=>`<div class="kv" style="margin:6px 0"><span>${c.t}</span><b>${chDone(c)}/${c.L.length} · test ${P.quiz[c.id]!=null?'%'+P.quiz[c.id]:'–'}</b></div>`).join('')}
+  <div class="row" style="margin-top:20px"><button class="btn2" data-a="reset">İlerlemeyi sıfırla</button></div><p class="note">İlerlemen bu cihazda saklanır.</p></main>`;
+}
+const TAB=[['home','Dersler','M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a2 2 0 0 0-2 2'],['tools','Araçlar','M6 3l4 10M18 3l-4 10M9 16a3 3 0 1 0 0 .1M15 16a3 3 0 1 0 0 .1'],['prog','İlerleme','M4 20V10M10 20V4M16 20v-7M22 20H2']];
+function render(){
+  const V={home:vHome,chapter:vChapter,lesson:vLesson,quiz:vQuiz,tools:vTools,prog:vProg}[S.v];
+  app.innerHTML=V();
+  const top=['home','chapter','lesson','quiz'].includes(S.v)?'home':S.v;
+  tabs.innerHTML=TAB.map(([v,t,d])=>`<button class="${v===top?'on':''}" data-a="tab" data-v="${v}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${t}</button>`).join('');
+  if(S.v==='tools')bindTools();
+}
+function bindTools(){
+  const $=id=>document.getElementById(id);
+  if(S.tool===0){const f=()=>{const x=FABRIC[$('fk').value];$('fr').innerHTML=`<div class="kv"><span>Makine iğnesi</span><b>${x.n}</b></div><div class="kv"><span>İplik</span><b style="white-space:normal">${x.i}</b></div><div class="kv"><span>Dikiş</span><b>${x.u}</b></div><div class="tip"><b>Not: </b>${x.x}</div>`};$('fk').onchange=f;f()}
+  if(S.tool===2){const f=()=>{const m={g:+$('sg').value,b:+$('sb').value,h:+$('sh').value};const L={g:'Göğüs',b:'Bel',h:'Basen'};const r={};for(const k in m){let i=SZ[k].findIndex(v=>m[k]<=v);r[k]=m[k]?(i<0?'50+':SIZES[i]):'–'}
+    $('sr').innerHTML=Object.keys(r).map(k=>`<div class="kv"><span>${L[k]}e göre</span><b>${r[k]}</b></div>`).join('')+`<div class="tip"><b>Seçim: </b>Üst giyimde göğüs (${r.g}), etek ve pantolonda basen (${r.h}) bedenine göre kalıp seç; diğer bölgeleri kalıpta daralt veya genişlet.</div>`};['sg','sb','sh'].forEach(i=>$(i).oninput=f);f()}
+  if(S.tool===3){const ins={y:[['w','Yastık eni (cm)',40],['h','Yastık boyu (cm)',40]],c:[['w','Bitmiş en (cm)',40],['h','Bitmiş boy (cm)',42]],e:[['bel','Bel (cm)',76],['bas','Basen (cm)',102],['boy','Etek boyu (cm)',60]]};
+    const draw=()=>{const k=$('pk').value;$('pin').innerHTML=ins[k].map(([id,t,v])=>`<div><label for="p_${id}">${t}</label><input id="p_${id}" type="number" inputmode="decimal" value="${v}"></div>`).join('');ins[k].forEach(([id])=>$('p_'+id).oninput=calc);calc()};
+    const calc=()=>{const k=$('pk').value,g=id=>+($('p_'+id)||{}).value||0;let o=[];
+      if(k==='y')o=[['Kumaş (tek parça)',`${g('h')*2+15} × ${g('w')+2} cm`],['Bindirme','≈ 10 cm'],['Dikiş payı','1 cm']];
+      if(k==='c')o=[['Gövde (2 adet)',`${g('w')+2} × ${g('h')+5} cm`],['Sap (2 adet)','10 × 62 cm'],['Üst kıvrım','1 + 3 cm']];
+      if(k==='e'){const w=Math.round(g('bas')*.75+2);o=[['Panel (2 adet)',`${w} × ${g('boy')+7} cm`],['Lastik',`${Math.max(0,g('bel')-8)} cm (2,5 cm en)`],['Toplam kumaş',`≈ ${(Math.ceil((g('boy')+7)*2/10)/10).toFixed(1)} m (140 cm en)`]]}
+      $('pr').innerHTML=o.map(([a,b])=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`).join('')};
+    $('pk').onchange=draw;draw()}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
+  if(a==='tab')return goTab(t.dataset.v);
+  if(a==='back')return window.appBack();
+  if(a==='chapter')return go('chapter',{ch:t.dataset.id});
+  if(a==='lesson'){P.last=t.dataset.id;save();return go('lesson',{ls:t.dataset.id,st:0})}
+  if(a==='next'){S.st++;render();return}
+  if(a==='prev'){S.st--;render();return}
+  if(a==='finish'){const l=findL(S.ls);P.done[l.id]=true;save();const i=l.c.L.findIndex(x=>x.id===l.id);const n=l.c.L[i+1];
+    if(n){P.last=n.id;save();S={...S,ls:n.id,st:0};render();window.scrollTo(0,0)}else{S=hist.pop()||{...S,v:'chapter',ch:l.c.id};if(S.v!=='chapter')S={...S,v:'chapter',ch:l.c.id};render()}return}
+  if(a==='quiz'){const id=t.dataset.id;if(S.v==='quiz'){S={...S,ch:id,q:{i:0,ok:0,pick:null}};render()}else go('quiz',{ch:id,q:{i:0,ok:0,pick:null}});return}
+  if(a==='pick'){const c=CH.find(x=>x.id===S.ch);const i=+t.dataset.i;S.q.pick=i;if(i===c.Q[S.q.i][2])S.q.ok++;render();return}
+  if(a==='qnext'){const c=CH.find(x=>x.id===S.ch);S.q.i++;S.q.pick=null;if(S.q.i>=c.Q.length){const sc=pct(S.q.ok,c.Q.length);P.quiz[c.id]=Math.max(P.quiz[c.id]||0,sc);save()}render();return}
+  if(a==='tool'){S.tool=+t.dataset.i;render();return}
+  if(a==='reset'){const d=document.createElement('div');d.className='dlg';d.innerHTML='<div class="card"><h3>İlerleme sıfırlansın mı?</h3><p class="exp">Tamamlanan dersler ve test sonuçları silinir.</p><div class="row"><button class="btn" data-a="doreset">Sıfırla</button><button class="btn2" data-a="cancel">Vazgeç</button></div></div>';document.body.appendChild(d);return}
+  if(a==='doreset'){P={done:{},quiz:{},last:null};save();document.querySelector('.dlg')?.remove();render();return}
+  if(a==='cancel'){document.querySelector('.dlg')?.remove();return}
+});
+document.addEventListener('keydown',e=>{if(S.v!=='lesson')return;const l=findL(S.ls);if(e.key==='ArrowRight'&&S.st<l.S.length-1){S.st++;render()}if(e.key==='ArrowLeft'&&S.st>0){S.st--;render()}});
+render();
+}
+</script>
+</body>
+</html>
