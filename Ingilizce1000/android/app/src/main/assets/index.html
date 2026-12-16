@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>İngilizce 1000 Kelime</title>
+<meta name="claude:search" content="İngilizcenin en sık kullanılan 1000 kelimesini Türkçe anlamlarıyla öğreten çalışma programı. 100'erlik 10 seviyede kelime kartları, çoktan seçmeli test, yazma alıştırması ve aranabilir liste var; kelimeler sesli okunur ve ilerleme kaydedilir. Flashcard / kelime ezberleme uygulaması.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#10141f);--card:light-dark(#fff,#1a2030);--ink:light-dark(#1d2433,#e8ecf5);--mut:light-dark(#6b7385,#9aa3b8);--pri:#2f5bea;--soft:light-dark(#e8edfb,#24305a);--ok:#1f9d55;--bad:#d64545;--line:light-dark(#e3e7ef,#2c3448)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--pri);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0 0 8px}
+.row{display:flex;gap:8px;align-items:center}
+select,input{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+header select{flex:1}
+.bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+.stat{font-size:12px;opacity:.9;margin-top:4px}
+nav{display:flex;background:var(--card);border-bottom:1px solid var(--line)}
+nav button{flex:1;border:0;background:none;padding:12px 4px;font:inherit;font-size:14px;color:var(--mut);border-bottom:3px solid transparent}
+nav button.on{color:var(--pri);border-color:var(--pri);font-weight:600}
+main{max-width:560px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 2px 10px rgba(20,30,60,.07);padding:20px}
+.flash{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none}
+.big{font-size:40px;font-weight:700;word-break:break-word}
+.tr{font-size:22px;color:var(--pri);margin-top:12px;min-height:30px}
+.hint{font-size:13px;color:var(--mut);margin-top:14px}
+.btn{border:0;border-radius:12px;padding:13px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--pri);color:#fff}
+.btn.g{background:var(--ok)}.btn.r{background:var(--bad)}.btn.l{background:var(--soft);color:var(--pri)}
+.btns{display:flex;gap:10px;margin-top:14px}.btns .btn{flex:1}
+.spk{border:0;background:var(--soft);color:var(--pri);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;margin-top:12px}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:10px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:13px;font:inherit;font-size:16px;cursor:pointer;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:rgba(31,157,85,.15)}.opt.bad{border-color:var(--bad);background:rgba(214,69,69,.15)}
+.q{font-size:30px;font-weight:700;text-align:center}
+.typein{width:100%;font-size:20px;margin-top:14px;text-align:center}
+.fb{text-align:center;margin-top:12px;font-weight:600;min-height:24px}
+.list{display:grid;gap:6px;margin-top:12px}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:10px;padding:10px 12px;cursor:pointer}
+.it b{min-width:0;flex:0 0 40%}.it span{flex:1;color:var(--mut);font-size:14px}
+.it .n{color:#aab;font-size:12px;width:34px}
+.dot{width:10px;height:10px;border-radius:50%;background:#dde2ec;flex:none}
+.dot.k{background:var(--ok)}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font:inherit;font-size:13px;color:var(--pri)}
+.seg button.on{background:var(--card);font-weight:600}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>🇬🇧 İngilizce 1000 Kelime</h1>
+  <div class="row"><select id="lvl"></select></div>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="stat" id="pstat"></div>
+</header>
+<nav>
+  <button data-t="cards" class="on">Kartlar</button>
+  <button data-t="quiz">Test</button>
+  <button data-t="write">Yazma</button>
+  <button data-t="list">Liste</button>
+</nav>
+<main id="app"></main>
+
+<script>
+const RAW = [["the", "belirli tanımlık (the)"], ["be", "olmak"], ["to", "-e, -a; için"], ["of", "-in, -ın"], ["and", "ve"], ["a", "bir"], ["in", "içinde, -de"], ["that", "şu, o; ki"], ["have", "sahip olmak"], ["I", "ben"], ["it", "o (cansız)"], ["for", "için"], ["not", "değil"], ["on", "üzerinde"], ["with", "ile"], ["he", "o (erkek)"], ["as", "olarak; gibi"], ["you", "sen, siz"], ["do", "yapmak"], ["at", "-de, -da"], ["this", "bu"], ["but", "ama"], ["his", "onun (erkek)"], ["by", "tarafından; yanında"], ["from", "-den, -dan"], ["they", "onlar"], ["we", "biz"], ["say", "söylemek"], ["her", "onun, onu (kadın)"], ["she", "o (kadın)"], ["or", "veya"], ["an", "bir (sesliden önce)"], ["will", "-ecek (gelecek zaman)"], ["my", "benim"], ["one", "bir (sayı)"], ["all", "hepsi, tüm"], ["would", "-erdi, -ecekti"], ["there", "orada"], ["their", "onların"], ["what", "ne"], ["so", "bu yüzden; çok"], ["up", "yukarı"], ["out", "dışarı"], ["if", "eğer"], ["about", "hakkında"], ["who", "kim"], ["get", "almak, elde etmek"], ["which", "hangi"], ["go", "gitmek"], ["me", "beni, bana"], ["when", "ne zaman"], ["make", "yapmak, üretmek"], ["can", "-ebilmek"], ["like", "sevmek; gibi"], ["time", "zaman"], ["no", "hayır"], ["just", "sadece; az önce"], ["him", "onu, ona (erkek)"], ["know", "bilmek"], ["take", "almak, götürmek"], ["people", "insanlar"], ["into", "içine"], ["year", "yıl"], ["your", "senin"], ["good", "iyi"], ["some", "biraz, bazı"], ["could", "-ebilirdi"], ["them", "onları"], ["see", "görmek"], ["other", "diğer"], ["than", "-den daha"], ["then", "sonra; o zaman"], ["now", "şimdi"], ["look", "bakmak"], ["only", "sadece"], ["come", "gelmek"], ["its", "onun (cansız)"], ["over", "üzerinde; bitmiş"], ["think", "düşünmek"], ["also", "ayrıca"], ["back", "geri; sırt"], ["after", "-den sonra"], ["use", "kullanmak"], ["two", "iki"], ["how", "nasıl"], ["our", "bizim"], ["work", "çalışmak; iş"], ["first", "ilk"], ["well", "iyi; peki"], ["way", "yol; yöntem"], ["even", "bile"], ["new", "yeni"], ["want", "istemek"], ["because", "çünkü"], ["any", "herhangi"], ["these", "bunlar"], ["give", "vermek"], ["day", "gün"], ["most", "en çok"], ["us", "bizi, bize"], ["is", "-dir (o için)"], ["are", "-dir (çoğul/sen)"], ["was", "idi (tekil)"], ["were", "idi (çoğul)"], ["has", "sahip (o için)"], ["had", "sahipti"], ["did", "yaptı"], ["does", "yapar (o için)"], ["been", "olmuş"], ["man", "adam"], ["woman", "kadın"], ["child", "çocuk"], ["children", "çocuklar"], ["thing", "şey"], ["life", "hayat"], ["world", "dünya"], ["hand", "el"], ["part", "parça, bölüm"], ["place", "yer"], ["case", "durum, vaka"], ["week", "hafta"], ["company", "şirket"], ["system", "sistem"], ["program", "program"], ["question", "soru"], ["government", "hükümet"], ["number", "sayı, numara"], ["night", "gece"], ["point", "nokta"], ["home", "ev, yuva"], ["water", "su"], ["room", "oda"], ["mother", "anne"], ["area", "alan, bölge"], ["money", "para"], ["story", "hikâye"], ["fact", "gerçek, olgu"], ["month", "ay (takvim)"], ["lot", "çok (a lot)"], ["right", "doğru; sağ"], ["study", "ders çalışmak"], ["book", "kitap"], ["eye", "göz"], ["job", "iş"], ["word", "kelime"], ["business", "iş, ticaret"], ["issue", "konu, sorun"], ["side", "taraf"], ["kind", "tür; nazik"], ["head", "baş, kafa"], ["house", "ev"], ["service", "hizmet"], ["friend", "arkadaş"], ["father", "baba"], ["power", "güç"], ["hour", "saat (süre)"], ["game", "oyun"], ["line", "çizgi, satır"], ["end", "son"], ["member", "üye"], ["law", "kanun, hukuk"], ["car", "araba"], ["city", "şehir"], ["community", "topluluk"], ["name", "isim"], ["president", "başkan"], ["team", "takım"], ["minute", "dakika"], ["idea", "fikir"], ["kid", "çocuk (günlük dil)"], ["body", "vücut"], ["information", "bilgi"], ["school", "okul"], ["face", "yüz"], ["others", "diğerleri"], ["level", "seviye"], ["office", "ofis, büro"], ["door", "kapı"], ["health", "sağlık"], ["person", "kişi"], ["art", "sanat"], ["war", "savaş"], ["history", "tarih"], ["party", "parti, eğlence"], ["result", "sonuç"], ["change", "değiştirmek; değişim"], ["morning", "sabah"], ["reason", "sebep"], ["research", "araştırma"], ["girl", "kız"], ["guy", "adam, arkadaş"], ["moment", "an"], ["air", "hava"], ["teacher", "öğretmen"], ["force", "kuvvet"], ["education", "eğitim"], ["food", "yiyecek"], ["student", "öğrenci"], ["family", "aile"], ["country", "ülke"], ["problem", "sorun"], ["state", "devlet; durum"], ["group", "grup"], ["find", "bulmak"], ["tell", "anlatmak, söylemek"], ["ask", "sormak"], ["seem", "görünmek"], ["feel", "hissetmek"], ["try", "denemek"], ["leave", "ayrılmak, bırakmak"], ["call", "aramak, çağırmak"], ["need", "ihtiyaç duymak"], ["become", "olmak (dönüşmek)"], ["put", "koymak"], ["mean", "anlamına gelmek"], ["keep", "tutmak, saklamak"], ["let", "izin vermek"], ["begin", "başlamak"], ["help", "yardım etmek"], ["talk", "konuşmak"], ["turn", "dönmek, çevirmek"], ["start", "başlamak"], ["show", "göstermek"], ["hear", "duymak"], ["play", "oynamak"], ["run", "koşmak"], ["move", "hareket etmek, taşınmak"], ["live", "yaşamak"], ["believe", "inanmak"], ["hold", "tutmak"], ["bring", "getirmek"], ["happen", "olmak, meydana gelmek"], ["write", "yazmak"], ["provide", "sağlamak"], ["sit", "oturmak"], ["stand", "ayakta durmak"], ["lose", "kaybetmek"], ["pay", "ödemek"], ["meet", "tanışmak, buluşmak"], ["include", "içermek"], ["continue", "devam etmek"], ["set", "ayarlamak, koymak"], ["learn", "öğrenmek"], ["lead", "yönetmek, öncülük etmek"], ["understand", "anlamak"], ["watch", "izlemek; kol saati"], ["follow", "takip etmek"], ["stop", "durmak"], ["create", "oluşturmak"], ["speak", "konuşmak"], ["read", "okumak"], ["allow", "izin vermek"], ["add", "eklemek"], ["spend", "harcamak"], ["grow", "büyümek"], ["open", "açmak; açık"], ["walk", "yürümek"], ["win", "kazanmak"], ["offer", "teklif etmek"], ["remember", "hatırlamak"], ["love", "sevmek; aşk"], ["consider", "dikkate almak"], ["appear", "ortaya çıkmak"], ["buy", "satın almak"], ["wait", "beklemek"], ["serve", "hizmet etmek"], ["die", "ölmek"], ["send", "göndermek"], ["expect", "ummak, beklemek"], ["build", "inşa etmek"], ["stay", "kalmak"], ["fall", "düşmek; sonbahar"], ["cut", "kesmek"], ["reach", "ulaşmak"], ["kill", "öldürmek"], ["remain", "geriye kalmak"], ["suggest", "önermek"], ["raise", "yükseltmek"], ["pass", "geçmek"], ["sell", "satmak"], ["require", "gerektirmek"], ["report", "rapor etmek; rapor"], ["decide", "karar vermek"], ["pull", "çekmek"], ["push", "itmek"], ["eat", "yemek"], ["drink", "içmek"], ["sleep", "uyumak"], ["wake", "uyanmak"], ["cook", "pişirmek; aşçı"], ["wash", "yıkamak"], ["clean", "temizlemek; temiz"], ["close", "kapatmak; yakın"], ["carry", "taşımak"], ["draw", "çizmek"], ["drive", "araba sürmek"], ["fly", "uçmak; sinek"], ["swim", "yüzmek"], ["sing", "şarkı söylemek"], ["dance", "dans etmek"], ["listen", "dinlemek"], ["answer", "cevap vermek; cevap"], ["travel", "seyahat etmek"], ["visit", "ziyaret etmek"], ["teach", "öğretmek"], ["choose", "seçmek"], ["forget", "unutmak"], ["hope", "ummak; umut"], ["explain", "açıklamak"], ["great", "harika, büyük"], ["little", "küçük; az"], ["old", "eski, yaşlı"], ["big", "büyük"], ["high", "yüksek"], ["different", "farklı"], ["small", "küçük"], ["large", "geniş, büyük"], ["next", "sonraki"], ["early", "erken"], ["young", "genç"], ["important", "önemli"], ["few", "az, birkaç"], ["public", "kamu, halka açık"], ["bad", "kötü"], ["same", "aynı"], ["able", "-ebilen, yetenekli"], ["long", "uzun"], ["short", "kısa"], ["late", "geç"], ["hard", "zor; sert"], ["easy", "kolay"], ["best", "en iyi"], ["better", "daha iyi"], ["sure", "emin"], ["free", "özgür; ücretsiz"], ["true", "doğru, gerçek"], ["whole", "bütün"], ["real", "gerçek"], ["full", "dolu"], ["special", "özel"], ["clear", "açık, net"], ["recent", "yakın zamanlı"], ["certain", "kesin, belirli"], ["personal", "kişisel"], ["strong", "güçlü"], ["weak", "zayıf"], ["possible", "mümkün"], ["happy", "mutlu"], ["sad", "üzgün"], ["hot", "sıcak"], ["cold", "soğuk"], ["warm", "ılık"], ["cool", "serin; havalı"], ["beautiful", "güzel"], ["pretty", "hoş; oldukça"], ["ugly", "çirkin"], ["rich", "zengin"], ["poor", "fakir"], ["cheap", "ucuz"], ["expensive", "pahalı"], ["fast", "hızlı"], ["slow", "yavaş"], ["quick", "çabuk"], ["quiet", "sessiz"], ["loud", "yüksek sesli"], ["dark", "karanlık"], ["light", "ışık; hafif"], ["heavy", "ağır"], ["safe", "güvenli"], ["dangerous", "tehlikeli"], ["busy", "meşgul"], ["tired", "yorgun"], ["hungry", "aç"], ["thirsty", "susamış"], ["sick", "hasta"], ["healthy", "sağlıklı"], ["alone", "yalnız"], ["ready", "hazır"], ["wrong", "yanlış"], ["correct", "doğru"], ["simple", "basit"], ["difficult", "zor"], ["popular", "popüler"], ["main", "ana, temel"], ["wide", "geniş"], ["deep", "derin"], ["low", "alçak, düşük"], ["dry", "kuru"], ["wet", "ıslak"], ["soft", "yumuşak"], ["sweet", "tatlı"], ["bitter", "acı (tat)"], ["fresh", "taze"], ["empty", "boş"], ["dirty", "kirli"], ["nice", "hoş, güzel"], ["angry", "kızgın"], ["afraid", "korkmuş"], ["funny", "komik"], ["interesting", "ilginç"], ["boring", "sıkıcı"], ["famous", "ünlü"], ["favorite", "en sevilen"], ["friendly", "arkadaş canlısı"], ["lucky", "şanslı"], ["careful", "dikkatli"], ["modern", "modern"], ["natural", "doğal"], ["national", "ulusal"], ["international", "uluslararası"], ["local", "yerel"], ["general", "genel"], ["final", "son, nihai"], ["single", "tek; bekâr"], ["three", "üç"], ["four", "dört"], ["five", "beş"], ["six", "altı"], ["seven", "yedi"], ["eight", "sekiz"], ["nine", "dokuz"], ["ten", "on"], ["eleven", "on bir"], ["twelve", "on iki"], ["twenty", "yirmi"], ["thirty", "otuz"], ["hundred", "yüz (100)"], ["thousand", "bin"], ["million", "milyon"], ["second", "ikinci; saniye"], ["third", "üçüncü"], ["last", "son; geçen"], ["half", "yarım"], ["today", "bugün"], ["tomorrow", "yarın"], ["yesterday", "dün"], ["tonight", "bu gece"], ["always", "her zaman"], ["never", "asla"], ["often", "sık sık"], ["sometimes", "bazen"], ["usually", "genellikle"], ["again", "tekrar"], ["already", "zaten, çoktan"], ["still", "hâlâ"], ["soon", "yakında"], ["later", "daha sonra"], ["ago", "önce (… önce)"], ["before", "önce"], ["during", "sırasında"], ["until", "-e kadar"], ["while", "iken"], ["since", "-den beri"], ["yet", "henüz"], ["Monday", "Pazartesi"], ["Tuesday", "Salı"], ["Wednesday", "Çarşamba"], ["Thursday", "Perşembe"], ["Friday", "Cuma"], ["Saturday", "Cumartesi"], ["Sunday", "Pazar"], ["January", "Ocak"], ["February", "Şubat"], ["March", "Mart"], ["April", "Nisan"], ["May", "Mayıs"], ["June", "Haziran"], ["July", "Temmuz"], ["August", "Ağustos"], ["September", "Eylül"], ["October", "Ekim"], ["November", "Kasım"], ["December", "Aralık"], ["spring", "ilkbahar"], ["summer", "yaz"], ["autumn", "sonbahar"], ["winter", "kış"], ["season", "mevsim"], ["weekend", "hafta sonu"], ["date", "tarih"], ["birthday", "doğum günü"], ["holiday", "tatil, bayram"], ["age", "yaş; çağ"], ["century", "yüzyıl"], ["future", "gelecek"], ["past", "geçmiş"], ["present", "şimdiki; hediye"], ["clock", "saat (duvar)"], ["noon", "öğle"], ["evening", "akşam"], ["afternoon", "öğleden sonra"], ["midnight", "gece yarısı"], ["here", "burada"], ["where", "nerede"], ["why", "neden"], ["very", "çok"], ["too", "de, da; fazla"], ["really", "gerçekten"], ["almost", "neredeyse"], ["enough", "yeterli"], ["quite", "oldukça"], ["maybe", "belki"], ["perhaps", "belki de"], ["probably", "muhtemelen"], ["together", "birlikte"], ["away", "uzağa"], ["down", "aşağı"], ["around", "etrafında"], ["through", "içinden"], ["across", "karşısına"], ["between", "arasında"], ["under", "altında"], ["above", "üstünde"], ["below", "aşağısında"], ["near", "yakın"], ["behind", "arkasında"], ["inside", "içeride"], ["outside", "dışarıda"], ["against", "karşı"], ["without", "-sız, olmadan"], ["along", "boyunca"], ["toward", "-e doğru"], ["among", "arasında (çok şey)"], ["off", "kapalı; -den uzak"], ["far", "uzak"], ["arm", "kol"], ["leg", "bacak"], ["foot", "ayak"], ["feet", "ayaklar"], ["finger", "parmak"], ["hair", "saç"], ["mouth", "ağız"], ["nose", "burun"], ["ear", "kulak"], ["tooth", "diş"], ["teeth", "dişler"], ["heart", "kalp"], ["blood", "kan"], ["skin", "deri, cilt"], ["neck", "boyun"], ["shoulder", "omuz"], ["knee", "diz"], ["brain", "beyin"], ["voice", "ses (insan sesi)"], ["brother", "erkek kardeş"], ["sister", "kız kardeş"], ["son", "oğul"], ["daughter", "kız evlat"], ["husband", "koca"], ["wife", "eş (kadın)"], ["parent", "ebeveyn"], ["baby", "bebek"], ["boy", "erkek çocuk"], ["uncle", "amca, dayı"], ["aunt", "teyze, hala"], ["grandmother", "büyükanne"], ["grandfather", "büyükbaba"], ["cousin", "kuzen"], ["neighbor", "komşu"], ["doctor", "doktor"], ["nurse", "hemşire"], ["police", "polis"], ["driver", "sürücü"], ["worker", "işçi"], ["manager", "müdür"], ["boss", "patron"], ["customer", "müşteri"], ["king", "kral"], ["queen", "kraliçe"], ["leader", "lider"], ["artist", "sanatçı"], ["writer", "yazar"], ["player", "oyuncu"], ["farmer", "çiftçi"], ["engineer", "mühendis"], ["lawyer", "avukat"], ["soldier", "asker"], ["guest", "misafir"], ["stranger", "yabancı (kişi)"], ["everyone", "herkes"], ["someone", "birisi"], ["anyone", "herhangi biri"], ["nobody", "hiç kimse"], ["everything", "her şey"], ["something", "bir şey"], ["anything", "herhangi bir şey"], ["nothing", "hiçbir şey"], ["each", "her bir"], ["every", "her"], ["both", "her ikisi"], ["either", "ikisinden biri"], ["neither", "ikisi de değil"], ["many", "çok (sayılabilen)"], ["much", "çok (sayılamayan)"], ["more", "daha fazla"], ["less", "daha az"], ["own", "kendi"], ["such", "böyle"], ["another", "başka bir"], ["those", "şunlar"], ["myself", "kendim"], ["yourself", "kendin"], ["himself", "kendisi (erkek)"], ["herself", "kendisi (kadın)"], ["itself", "kendisi (cansız)"], ["mine", "benimki"], ["yours", "seninki"], ["hers", "onunki (kadın)"], ["ours", "bizimki"], ["theirs", "onlarınki"], ["whose", "kimin"], ["whom", "kimi, kime"], ["however", "ancak"], ["although", "-e rağmen"], ["though", "gerçi"], ["unless", "-medikçe"], ["whether", "-ip -mediği"], ["instead", "yerine"], ["else", "başka"], ["ever", "hiç, şimdiye kadar"], ["once", "bir kez"], ["twice", "iki kez"], ["please", "lütfen"], ["thanks", "teşekkürler"], ["sorry", "üzgünüm, pardon"], ["hello", "merhaba"], ["goodbye", "hoşça kal"], ["yes", "evet"], ["okay", "tamam"], ["kitchen", "mutfak"], ["bedroom", "yatak odası"], ["bathroom", "banyo"], ["window", "pencere"], ["wall", "duvar"], ["floor", "zemin; kat"], ["roof", "çatı"], ["garden", "bahçe"], ["table", "masa"], ["chair", "sandalye"], ["bed", "yatak"], ["desk", "çalışma masası"], ["sofa", "kanepe"], ["lamp", "lamba"], ["key", "anahtar"], ["box", "kutu"], ["bag", "çanta"], ["cup", "fincan"], ["glass", "bardak; cam"], ["plate", "tabak"], ["bottle", "şişe"], ["knife", "bıçak"], ["fork", "çatal"], ["spoon", "kaşık"], ["phone", "telefon"], ["computer", "bilgisayar"], ["picture", "resim"], ["photo", "fotoğraf"], ["paper", "kâğıt"], ["pen", "tükenmez kalem"], ["pencil", "kurşun kalem"], ["clothes", "giysiler"], ["shirt", "gömlek"], ["dress", "elbise"], ["shoe", "ayakkabı"], ["hat", "şapka"], ["coat", "palto"], ["bread", "ekmek"], ["milk", "süt"], ["egg", "yumurta"], ["meat", "et"], ["chicken", "tavuk"], ["fish", "balık"], ["rice", "pirinç"], ["apple", "elma"], ["orange", "portakal; turuncu"], ["banana", "muz"], ["fruit", "meyve"], ["vegetable", "sebze"], ["potato", "patates"], ["tomato", "domates"], ["salt", "tuz"], ["sugar", "şeker"], ["coffee", "kahve"], ["tea", "çay"], ["juice", "meyve suyu"], ["cheese", "peynir"], ["butter", "tereyağı"], ["soup", "çorba"], ["cake", "pasta, kek"], ["breakfast", "kahvaltı"], ["lunch", "öğle yemeği"], ["dinner", "akşam yemeği"], ["meal", "öğün, yemek"], ["restaurant", "restoran"], ["shop", "dükkân"], ["market", "pazar, market"], ["store", "mağaza"], ["bank", "banka"], ["hospital", "hastane"], ["hotel", "otel"], ["church", "kilise"], ["mosque", "cami"], ["library", "kütüphane"], ["museum", "müze"], ["park", "park"], ["street", "sokak"], ["road", "yol"], ["bridge", "köprü"], ["station", "istasyon"], ["airport", "havalimanı"], ["village", "köy"], ["town", "kasaba"], ["building", "bina"], ["university", "üniversite"], ["class", "sınıf, ders"], ["lesson", "ders"], ["test", "test, sınav"], ["exam", "sınav"], ["homework", "ödev"], ["language", "dil"], ["English", "İngilizce"], ["Turkish", "Türkçe"], ["letter", "mektup; harf"], ["sentence", "cümle"], ["page", "sayfa"], ["song", "şarkı"], ["music", "müzik"], ["movie", "film"], ["news", "haberler"], ["sun", "güneş"], ["moon", "ay (gökteki)"], ["star", "yıldız"], ["sky", "gökyüzü"], ["cloud", "bulut"], ["rain", "yağmur"], ["snow", "kar"], ["wind", "rüzgâr"], ["weather", "hava durumu"], ["fire", "ateş, yangın"], ["earth", "dünya, toprak"], ["ground", "yer, zemin"], ["sea", "deniz"], ["river", "nehir"], ["lake", "göl"], ["mountain", "dağ"], ["hill", "tepe"], ["forest", "orman"], ["tree", "ağaç"], ["flower", "çiçek"], ["grass", "çim"], ["stone", "taş"], ["sand", "kum"], ["island", "ada"], ["animal", "hayvan"], ["dog", "köpek"], ["cat", "kedi"], ["bird", "kuş"], ["horse", "at"], ["cow", "inek"], ["sheep", "koyun"], ["bus", "otobüs"], ["train", "tren"], ["plane", "uçak"], ["ship", "gemi"], ["boat", "tekne"], ["bike", "bisiklet"], ["ticket", "bilet"], ["trip", "gezi"], ["journey", "yolculuk"], ["map", "harita"], ["color", "renk"], ["red", "kırmızı"], ["blue", "mavi"], ["green", "yeşil"], ["yellow", "sarı"], ["black", "siyah"], ["white", "beyaz"], ["brown", "kahverengi"], ["gray", "gri"], ["pink", "pembe"], ["purple", "mor"], ["size", "boyut, beden"], ["shape", "şekil"], ["top", "üst"], ["bottom", "alt"], ["middle", "orta"], ["center", "merkez"], ["left", "sol; ayrıldı"], ["front", "ön"], ["edge", "kenar"], ["corner", "köşe"], ["north", "kuzey"], ["south", "güney"], ["east", "doğu"], ["west", "batı"], ["price", "fiyat"], ["cost", "maliyet"], ["gift", "hediye"], ["plan", "plan"], ["rule", "kural"], ["order", "sipariş; düzen"], ["list", "liste"], ["example", "örnek"], ["type", "tür, tip"], ["form", "form, biçim"], ["piece", "parça"], ["step", "adım"], ["trouble", "dert, sıkıntı"], ["mistake", "hata"], ["danger", "tehlike"], ["accident", "kaza"], ["choice", "seçim"], ["decision", "karar"], ["experience", "deneyim"], ["knowledge", "bilgi (birikim)"], ["skill", "beceri"], ["chance", "şans, fırsat"], ["luck", "şans (talih)"], ["success", "başarı"], ["goal", "hedef; gol"], ["dream", "rüya; hayal"], ["fear", "korku"], ["pain", "acı, ağrı"], ["peace", "barış"], ["freedom", "özgürlük"], ["truth", "gerçek, hakikat"], ["secret", "sır"], ["interest", "ilgi; faiz"], ["attention", "dikkat"], ["agree", "katılmak (fikre)"], ["argue", "tartışmak"], ["arrive", "varmak"], ["borrow", "ödünç almak"], ["lend", "ödünç vermek"], ["break", "kırmak; mola"], ["catch", "yakalamak"], ["check", "kontrol etmek"], ["climb", "tırmanmak"], ["collect", "toplamak"], ["compare", "karşılaştırmak"], ["complete", "tamamlamak"], ["count", "saymak"], ["cry", "ağlamak"], ["laugh", "gülmek"], ["smile", "gülümsemek"], ["describe", "tarif etmek"], ["design", "tasarlamak"], ["develop", "geliştirmek"], ["discover", "keşfetmek"], ["discuss", "görüşmek"], ["enjoy", "keyif almak"], ["enter", "girmek"], ["exist", "var olmak"], ["fill", "doldurmak"], ["finish", "bitirmek"], ["fix", "tamir etmek"], ["hit", "vurmak"], ["hurt", "incitmek"], ["improve", "iyileştirmek"], ["invite", "davet etmek"], ["join", "katılmak (gruba)"], ["jump", "zıplamak"], ["kiss", "öpmek"], ["knock", "kapıyı çalmak"], ["lie", "yalan söylemek; uzanmak"], ["lift", "kaldırmak"], ["lock", "kilitlemek"], ["mark", "işaretlemek"], ["miss", "özlemek; kaçırmak"], ["notice", "fark etmek"], ["pick", "seçmek, toplamak"], ["plant", "dikmek; bitki"], ["practice", "pratik yapmak"], ["prefer", "tercih etmek"], ["prepare", "hazırlamak"], ["promise", "söz vermek"], ["protect", "korumak"], ["prove", "kanıtlamak"], ["receive", "teslim almak"], ["relax", "rahatlamak"], ["repeat", "tekrarlamak"], ["rest", "dinlenmek; geri kalan"], ["return", "geri dönmek"], ["ride", "binmek, sürmek"], ["ring", "çalmak (zil); yüzük"], ["save", "kurtarmak; biriktirmek"], ["share", "paylaşmak"], ["shout", "bağırmak"], ["smell", "koklamak; koku"], ["sound", "ses; gibi gelmek"], ["taste", "tatmak; tat"], ["touch", "dokunmak"], ["spell", "hecelemek"], ["steal", "çalmak (hırsızlık)"], ["throw", "atmak, fırlatmak"], ["thank", "teşekkür etmek"], ["wear", "giymek"], ["wish", "dilemek"], ["worry", "endişelenmek"], ["measure", "ölçmek"], ["manage", "yönetmek"], ["produce", "üretmek"], ["reduce", "azaltmak"], ["increase", "artırmak"], ["control", "kontrol etmek"], ["support", "desteklemek"], ["accept", "kabul etmek"], ["refuse", "reddetmek"], ["apply", "başvurmak; uygulamak"], ["mention", "bahsetmek"], ["imagine", "hayal etmek"], ["realize", "farkına varmak"], ["recognize", "tanımak"], ["fail", "başarısız olmak"], ["succeed", "başarmak"], ["belong", "ait olmak"], ["contain", "içermek (içinde bulunmak)"], ["depend", "bağlı olmak"], ["deserve", "hak etmek"], ["hate", "nefret etmek"], ["hide", "saklanmak"], ["shake", "sallamak"], ["shut", "kapatmak (sıkıca)"], ["sign", "imzalamak; işaret"], ["solve", "çözmek"], ["suffer", "acı çekmek"], ["surprise", "şaşırtmak; sürpriz"], ["opinion", "görüş"], ["purpose", "amaç"], ["method", "yöntem"], ["process", "süreç"], ["policy", "politika"], ["industry", "sanayi"], ["economy", "ekonomi"], ["tax", "vergi"], ["product", "ürün"], ["quality", "kalite"], ["value", "değer"], ["amount", "miktar"], ["rate", "oran"], ["percent", "yüzde"], ["total", "toplam"], ["data", "veri"], ["event", "olay, etkinlik"], ["meeting", "toplantı"], ["project", "proje"], ["material", "malzeme"], ["equipment", "ekipman"], ["machine", "makine"], ["tool", "alet"], ["energy", "enerji"], ["technology", "teknoloji"], ["science", "bilim"], ["nature", "doğa"], ["environment", "çevre"], ["culture", "kültür"], ["society", "toplum"], ["population", "nüfus"], ["religion", "din"], ["relationship", "ilişki"], ["couple", "çift"], ["marriage", "evlilik"], ["care", "bakım; önemsemek"], ["character", "karakter"], ["behavior", "davranış"], ["situation", "durum"], ["condition", "koşul"], ["position", "konum, pozisyon"], ["role", "rol"], ["effect", "etki"], ["cause", "sebep olmak; neden"], ["difference", "fark"], ["variety", "çeşitlilik"], ["range", "aralık"], ["series", "dizi"], ["period", "dönem"], ["term", "terim; dönem"], ["stage", "aşama; sahne"], ["field", "alan; tarla"], ["region", "bölge"], ["space", "uzay; boşluk"], ["distance", "mesafe"], ["direction", "yön"], ["speed", "hız"], ["weight", "ağırlık"], ["height", "yükseklik, boy"], ["length", "uzunluk"], ["model", "model"], ["image", "görüntü"], ["screen", "ekran"], ["internet", "internet"], ["website", "web sitesi"], ["email", "e-posta"], ["message", "mesaj"], ["contact", "iletişim"], ["address", "adres"], ["card", "kart"], ["account", "hesap"], ["bill", "fatura"], ["cash", "nakit"]];
+const W = RAW.map((x,i)=>({i, en:x[0], tr:x[1]}));
+const LEVELS = 10, PER = 100;
+let st = {known:{}, lvl:0, dir:'en'};
+try{ const s = JSON.parse(localStorage.getItem('ing1000')||'null'); if(s) st = Object.assign(st,s); }catch(e){}
+function save(){ try{ localStorage.setItem('ing1000', JSON.stringify(st)); }catch(e){} }
+
+const $ = s=>document.querySelector(s);
+const app = $('#app');
+const lvlSel = $('#lvl');
+
+function levelWords(l){ return l==='all' ? W : W.slice(l*PER,(l+1)*PER); }
+function cur(){ return levelWords(st.lvl); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function speak(t){
+  if(window.AndroidTTS){ try{ AndroidTTS.speak(t); }catch(e){} return; }
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=.85;
+    const v=speechSynthesis.getVoices().find(v=>/^en(-|_)/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u);}catch(e){}
+}
+try{ speechSynthesis.getVoices(); }catch(e){}
+
+function fillLevels(){
+  let h='';
+  for(let l=0;l<LEVELS;l++){
+    const ws=levelWords(l), k=ws.filter(w=>st.known[w.i]).length;
+    h+=`<option value="${l}">Seviye ${l+1} (${l*PER+1}–${(l+1)*PER}) · ${k}/${PER}</option>`;
+  }
+  h+=`<option value="all">Tüm kelimeler (1000)</option>`;
+  lvlSel.innerHTML=h; lvlSel.value=String(st.lvl);
+}
+function progress(){
+  const k=Object.keys(st.known).length;
+  $('#pbar').style.width=(k/W.length*100)+'%';
+  $('#pstat').textContent=`Öğrenilen: ${k} / ${W.length} kelime`;
+  const o=lvlSel.selectedIndex; fillLevels(); lvlSel.selectedIndex=o;
+}
+lvlSel.onchange=()=>{ deck=[]; qz=null; wr=null; st.lvl = lvlSel.value==='all'?'all':+lvlSel.value; save(); render(); };
+
+let tab='cards';
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); tab=b.dataset.t; render();
+});
+
+function dirSeg(){
+  return `<div class="seg"><button data-d="en" class="${st.dir==='en'?'on':''}">İngilizce → Türkçe</button><button data-d="tr" class="${st.dir==='tr'?'on':''}">Türkçe → İngilizce</button></div>`;
+}
+function bindSeg(fn){ app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{st.dir=b.dataset.d;save();fn();}); }
+
+/* ---------- KARTLAR ---------- */
+let qz=null, wr=null;
+let deck=[], dpos=0, flipped=false, onlyUnknown=true;
+function newDeck(){
+  const ws=cur(); let d=onlyUnknown?ws.filter(w=>!st.known[w.i]):ws;
+  if(!d.length) d=ws;
+  deck=shuffle(d); dpos=0; flipped=false;
+}
+function cards(){
+  if(!deck.length||dpos>=deck.length) newDeck();
+  const w=deck[dpos], en=st.dir==='en';
+  app.innerHTML = dirSeg()+`
+  <div class="meta"><span>${dpos+1} / ${deck.length}</span>
+  <label><input type="checkbox" id="ou" ${onlyUnknown?'checked':''} style="padding:0"> Sadece bilmediklerim</label></div>
+  <div class="card flash" id="fc">
+    <div class="big">${en?w.en:w.tr}</div>
+    <div class="tr">${flipped?(en?w.tr:w.en):''}</div>
+    ${en||flipped?`<button class="spk" id="sp">🔊</button>`:''}
+    <div class="hint">${flipped?'':'Anlamını görmek için karta dokun'}</div>
+  </div>
+  <div class="btns"><button class="btn r" id="no">Bilmiyorum</button><button class="btn g" id="yes">Biliyorum</button></div>
+  <div class="btns"><button class="btn l" id="mix">Karıştır / baştan</button></div>`;
+  bindSeg(cards);
+  $('#fc').onclick=e=>{ if(e.target.id==='sp') return; flipped=!flipped; if(flipped&&!en) speak(w.en); cards(); };
+  const sp=$('#sp'); if(sp) sp.onclick=()=>speak(w.en);
+  if(en && !flipped && dpos===dpos) {}
+  $('#yes').onclick=()=>{ st.known[w.i]=1; save(); next(); };
+  $('#no').onclick=()=>{ delete st.known[w.i]; save(); next(); };
+  $('#mix').onclick=()=>{ newDeck(); cards(); };
+  $('#ou').onchange=e=>{ onlyUnknown=e.target.checked; newDeck(); cards(); };
+}
+function next(){ dpos++; flipped=false; progress();
+  if(dpos>=deck.length){ app.innerHTML=`<div class="card center"><div class="big">🎉</div><p>Bu desteyi bitirdin.</p><button class="btn" id="again">Yeni deste</button></div>`; $('#again').onclick=()=>{newDeck();cards();}; return; }
+  cards(); }
+
+/* ---------- TEST ---------- */
+function newQuiz(){ qz={qs:shuffle(cur()).slice(0,10), n:0, score:0, wrong:[]}; }
+function quiz(){
+  if(!qz) newQuiz();
+  if(qz.n>=qz.qs.length){
+    app.innerHTML=`<div class="card center"><div class="big">${qz.score}/${qz.qs.length}</div>
+    <p>${qz.score>=9?'Harika!':qz.score>=6?'İyi gidiyorsun.':'Biraz daha tekrar edelim.'}</p>
+    ${qz.wrong.length?'<p style="text-align:left"><b>Yanlışların:</b><br>'+qz.wrong.map(w=>`${w.en} — ${w.tr}`).join('<br>')+'</p>':''}
+    <button class="btn" id="re">Yeni test</button></div>`;
+    $('#re').onclick=()=>{newQuiz();quiz();}; return;
+  }
+  const w=qz.qs[qz.n], en=st.dir==='en';
+  let pool=cur().filter(x=>x.i!==w.i); if(pool.length<3) pool=W.filter(x=>x.i!==w.i);
+  const opts=shuffle([w,...shuffle(pool).slice(0,3)]);
+  app.innerHTML=dirSeg()+`<div class="meta"><span>Soru ${qz.n+1} / ${qz.qs.length}</span><span>Puan: ${qz.score}</span></div>
+  <div class="card"><div class="q">${en?w.en:w.tr}</div>
+  ${en?'<div class="center"><button class="spk" id="sp">🔊</button></div>':''}
+  <div class="opts">${opts.map(o=>`<button class="opt" data-i="${o.i}">${en?o.tr:o.en}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div></div>`;
+  bindSeg(quiz);
+  if(en){ $('#sp').onclick=()=>speak(w.en); }
+  let done=false;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(done) return; done=true;
+    const ok=+b.dataset.i===w.i;
+    app.querySelectorAll('.opt').forEach(x=>{ if(+x.dataset.i===w.i) x.classList.add('ok'); });
+    if(ok){ qz.score++; st.known[w.i]=1; $('#fb').textContent='✔ Doğru'; $('#fb').style.color='var(--ok)'; }
+    else { b.classList.add('bad'); qz.wrong.push(w); delete st.known[w.i]; $('#fb').textContent='✘ Doğrusu: '+(en?w.tr:w.en); $('#fb').style.color='var(--bad)'; }
+    save(); speak(w.en);
+    setTimeout(()=>{ qz.n++; progress(); quiz(); }, ok?900:1800);
+  });
+}
+
+/* ---------- YAZMA ---------- */
+function norm(s){ return s.trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' '); }
+function write(){
+  if(!wr||wr.n>=wr.qs.length) wr={qs:shuffle(cur()).slice(0,10), n:0, score:0};
+  const w=wr.qs[wr.n];
+  app.innerHTML=`<div class="meta"><span>${wr.n+1} / ${wr.qs.length}</span><span>Doğru: ${wr.score}</span></div>
+  <div class="card center"><div class="hint" style="margin:0 0 6px">İngilizcesini yaz</div>
+  <div class="q" style="font-size:26px">${w.tr}</div>
+  <button class="spk" id="sp" title="Dinle">🔊</button>
+  <input class="typein" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="kelime…">
+  <div class="fb" id="fb"></div>
+  <div class="btns"><button class="btn l" id="hint">İpucu</button><button class="btn" id="chk">Kontrol et</button></div></div>`;
+  const ti=$('#ti'); ti.focus();
+  $('#sp').onclick=()=>speak(w.en);
+  $('#hint').onclick=()=>{ ti.placeholder=w.en[0]+' _'.repeat(w.en.length-1); ti.focus(); };
+  let done=false;
+  const chk=()=>{
+    if(done){ wr.n++; if(wr.n>=wr.qs.length){ app.innerHTML=`<div class="card center"><div class="big">${wr.score}/${wr.qs.length}</div><button class="btn" id="re">Yeniden</button></div>`; $('#re').onclick=()=>{wr=null;write();}; } else write(); return; }
+    done=true;
+    const ok=norm(ti.value)===norm(w.en);
+    if(ok){ wr.score++; st.known[w.i]=1; $('#fb').textContent='✔ Doğru: '+w.en; $('#fb').style.color='var(--ok)'; }
+    else { delete st.known[w.i]; $('#fb').textContent='✘ Doğrusu: '+w.en; $('#fb').style.color='var(--bad)'; }
+    save(); progress(); speak(w.en); $('#chk').textContent='Sonraki →';
+  };
+  $('#chk').onclick=chk;
+  ti.onkeydown=e=>{ if(e.key==='Enter') chk(); };
+}
+
+/* ---------- LİSTE ---------- */
+let q='';
+function list(){
+  app.innerHTML=`<input id="se" placeholder="Ara (İngilizce veya Türkçe)…" style="width:100%" value="${q.replace(/"/g,'&quot;')}">
+  <div class="hint">Kelimeye dokun: sesli okunur. Noktaya dokun: öğrendim/öğrenmedim.</div>
+  <div class="list" id="ls"></div>`;
+  const draw=()=>{
+    const s=q.toLocaleLowerCase('tr');
+    const ws=(s?W:cur()).filter(w=>!s||w.en.toLowerCase().includes(s)||w.tr.toLocaleLowerCase('tr').includes(s)).slice(0,300);
+    $('#ls').innerHTML=ws.map(w=>`<div class="it" data-i="${w.i}"><span class="n">${w.i+1}</span><b>${w.en}</b><span>${w.tr}</span><i class="dot ${st.known[w.i]?'k':''}"></i></div>`).join('')||'<p class="hint">Sonuç yok.</p>';
+  };
+  draw();
+  $('#se').oninput=e=>{ q=e.target.value; draw(); };
+  $('#ls').onclick=e=>{
+    const it=e.target.closest('.it'); if(!it) return; const i=+it.dataset.i;
+    if(e.target.classList.contains('dot')){ if(st.known[i]) delete st.known[i]; else st.known[i]=1; save(); progress(); draw(); }
+    else speak(W[i].en);
+  };
+}
+
+function render(){ ({cards,quiz,write,list})[tab](); }
+fillLevels(); progress(); render();
+</script>
+</body>
+</html>
